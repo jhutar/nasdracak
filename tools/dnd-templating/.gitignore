@@ -1,0 +1,5 @@
+# external package clone, fetched by setup.sh (texmf/tex/latex/dnd is a symlink)
+DND-5e-LaTeX-Template/
+
+# kpathsea index (regenerate with `make setup` / `make index`)
+texmf/ls-R

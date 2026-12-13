@@ -1,5 +1,9 @@
 # Repo setup — D&D adventure Markdown → PDF pipeline
 
+> **Note:** the pipeline moved to [`tools/dnd-templating/`](../../../../../tools/dnd-templating/README.md).
+> Templates, filters, the `dnd` symlink and the Makefile rules are shared there now;
+> this document keeps the original design rationale for the `hlubinodul` layout.
+
 Pandoc → pdflatex pipeline for D&D 5e adventures, English + Czech, using
 [rpgtex/DND-5e-LaTeX-Template](https://github.com/rpgtex/DND-5e-LaTeX-Template)
 **as-is** (unmodified, no vendored copy).
