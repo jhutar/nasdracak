@@ -1,6 +1,6 @@
 ---
 title: "Tajemství zlatého rypáčku"
-author: "Krátké veselé dobrodružství pro začínající hrdiny"
+author: "Jan Hutař; Gemini"
 lang: czech
 ---
 
@@ -15,13 +15,12 @@ se i do smrtelného nebezpečí.
 
 ::: squarebox
 **Tipy pro Vypravěče**
-Odstávky v rámečku „Přečti hráčům“ lze hráčům bezpečně přečíst. Zbytek textu
+Odstavce v rámečku „Přečti hráčům“ lze hráčům bezpečně přečíst. Zbytek textu
 slouží jen potřebám Vypravěče. Doporučujeme si text předem projít, abyste
 plně pochopil souvislosti a motivace postav (a zvířat).
 
 Dobrodružství používá standardní pravidla D&D 5e: hody dovedností jsou hod
 d20 + modifikátor dovednosti + bonus zručnosti proti obtížnosti (DC).
-Použité DC: lehké 10, střední 12, těžké 14.
 :::
 
 ## Úvod pro Pána jeskyně
@@ -76,26 +75,23 @@ Chrastina sousedka Sibyla vše sleduje z okna a neunikne ji žádný procházej�
 Neřekne ale nic zadarmo. Postava jí musí pomoci navléct nit do jehly nebo
 vyslechnout 5 minut stížností na bolavá záda - a pak už to bude jednoduché.
 
-::: squarebox
-**Informace od Sibyly**
-Hod Charisma (Přesvědčování), DC 10: „Jo, viděla sem ho! Ten vepř pelášil,
-jako by ho honil řezník se sekerou. Ani se neohléd. Běžel támhletudy do lesa.
-Bylo mě to divný - Chrasta ho vždycky vodí na vodítku a opatruje ho jako oko v
-hlavě. Nenechává ho pobejhat takhle na volno, ale já se o cizí věci nestarám,
-mám svejch problémů dost.“
+Hod Charisma (Přesvědčování), DC 10:
+
+::: readaloud
+Jo, viděla sem ho! Ten vepř pelášil, jako by ho honil řezník se sekerou. Ani se
+neohlíd. Běžel támhletudy do lesa. Bylo mě to divný - Chrasta ho vždycky vodí
+na vodítku a opatruje ho jako oko v hlavě. Nenechává ho pobejhat takhle na
+volno, ale já se o cizí věci nestarám, mám svejch problémů dost.
 :::
 
 ## Stopy v blátě
 
 Na cestě za chalupou je bláto.
 
-::: squarebox
-**Stopa v blátě**
 - Hod Inteligence (Průzkum), DC 10: postavy najdou otisky prasečích paspárků,
   které vedou směrem k *Vlčímu žlebu*.
 - Hod Inteligence (Průzkum), DC 14: všimnou si, že prase neběželo splašeně,
   ale cílevědomě - něco zavětřilo.
-:::
 
 ## Dětští svědci
 
@@ -105,8 +101,6 @@ hádka nevyřeší, děti nic neřeknou.
 
 Družinka k řešení může přistoupit různě:
 
-::: squarebox
-**Spor dětí**
 - Hod Inteligence (Průzkum), DC 12: postava změří vzdálenost a spravedlivě
   rozhodne.
 - Hod Obratnosti (Akrobacie), DC 12: postava vezme kuličku a cvrnkne ji přímo
@@ -114,24 +108,23 @@ Družinka k řešení může přistoupit různě:
 - Hod Charisma (Přesvědčování), DC 12: dětem spor rozmluví a přesvědčí je, aby
   odpověděly na to, co postavy zajímá.
 - *Úplatek:* Cukroví nebo drobný peníz.
-:::
 
-Jakmile je spor vyřešen, děti prokládají pravdu drobnými nepravdami: „Jo,
-Rypáček! Běžel támhle k tomu velkýmu dubu. A nesl v tlamě vaši čepici, aby ji
-zahrabal, pane! Honili sme ho, ale ani si nás nevšiml - i když jsme mu slibovali
-žaludy, a po těch se on může utlouct.“
+Jakmile je spor vyřešen, děti prokládají pravdu drobnými nepravdami:
+
+::: readaloud
+Jo, Rypáček! Běžel támhle k tomu velkýmu dubu. A nesl v tlamě tvoji čepici, aby
+ji zahrabal, pane! Honili sme ho, ale ani si nás nevšiml - i když jsme mu
+slibovali žaludy, a po těch se on může utlouct.
+:::
 
 ## Naslouchání
 
 Pokud dojdou do lesa, kam zhruba běžel Rypáček, možná se pokusí najít ho po
 sluchu.
 
-::: squarebox
-**Kvičení v dálce**
 Hod Moudrosti (Průzkum), DC 12: postavy se ztiší a uslyší v dálce specifické,
 nespokojené kvičení. Zvuk je přivede ke starému vyvrácenému stromu - viz
 kapitola „Ochránce v nesnázích“.
-:::
 
 # Ochránce v nesnázích
 
@@ -146,11 +139,8 @@ schoulené mezi kořeny, leží podivné stvoření - velké je to jako kočka, 
 to bez chlupů, má blanitá křídla a špičatý ocas. Nehýbe se, oči zavřené.
 :::
 
-::: squarebox
-**Poznávací hod**
 Hod Inteligence (Příroda), DC 10: postava ve zvířeti mezi kořeny rozpozná
 lesního dráčka (statistiky viz kapitola „Seznam monster“).
-:::
 
 ## Krysí útok
 
@@ -164,17 +154,14 @@ Po boji Rypáček okamžitě běží k dráčkovi a přistrkuje k němu jakýsi 
 kořen (je hladký, místy se žlutě leskne) a šťouchá do něj rypákem. Dráček
 dýchá, ale jen velmi mělce a neprobouzí se.
 
-::: squarebox
-**Zlatý kořen**
 Hod Inteligence (Mystika) nebo Inteligence (Příroda), DC 12: postava pozná
-**Zlatý kořen**. Je to silný stimulant a protijed na „Spavou plíseň“. Protože
+**Zlatý kořen**. Je to silný životabudič a protijed na „Spavou plíseň“. Protože
 dráček nedokáže kousat, postavy musí kořen nastrouhat, rozžvýkat nebo
 rozdrtit a šťávu mu kápnout do krku.
 
 Postavy můžou vzít dráčka za místní kořenářku, která ho za pár stříbrňáků
 postaví zpátky na pařátky. Může pomoct taky řádné polití studenou vodou nebo
 kouzlo *Léčení* (lektvar léčení).
-:::
 
 Jakmile dráček polkne šťávu, kýchne malý obláček jisker, otevře oči a
 telepaticky pošle všem v okolí pocit *vděčnosti a chuti na kus pěkně lepkavé
@@ -248,9 +235,12 @@ Fungují jako jídlo na cesty na 5 dní.
 ::: dnditem
 Lahvička „Tajemného oleje“
 Divák (zázrak), 2 ks
+
 *Vzhled:* Hustá, zlatavá tekutina, která zvláštně zemitě voní.
+
 *Efekt:* Po namazání na klouby získá postava na 1 hodinu **+1 k Obratnosti**
 (k zádům i k hodům).
+
 *Vedlejší efekt:* Postava neodolatelně voní všem prasatům a divočákům v
 okolí.
 :::
@@ -265,7 +255,7 @@ za měsíční noci bere Rypáčka do lesa. Prase čmuchá, hrabe a Chrasta sbí
 ::: dndmonster
 name: Obří krysa
 type: Malé zvíře, neutrální
-armor_class: 13
+armor_class: 12
 hit_points: 7 (2d4 + 2)
 speed: 40 stop
 str: 2
@@ -285,12 +275,12 @@ challenge: 1/4
 **Kousnutí.** *Útok zblízka se zbraní.* +4 k zásahu, dosah 5 stop. **Zásah:**
 4 (1d4 + 2) bodů bodového poškození.
 
-**Travičí kousnutí.** Cíl musí uspět v hodu Odolnosti (KON), DC 11, jinak je
-**jedovaný**, dokud není vyléčen (například kouzlem *Léčení*), a každou noc
+**Jedovaté kousnutí.** Cíl musí uspět v hodu Odolnosti (CON), DC 11, jinak je
+**otrávený**, dokud není vyléčen (například kouzlem *Léčení*), a každou noc
 ztrácí 1 bod života.
 
 **Zbabělost.** Obří krysy útočí jen ve skupinách a když si myslí, že mají
-navrch. Je-li jich méně než tři, uprchnou.
+navrch. Je-li jich méně než dvě, uprchnou.
 :::
 
 ::: dndmonster
@@ -347,12 +337,12 @@ challenge: 1/8
 **Akce**
 
 **Jiskrný dech (1x denně).** Dráček vydechnout oblak jisker. Všechny nepřátele
-v kuželi o délce 10 stop od dráčka musí uspět v hodu Odolnosti (KON), DC 11,
+v kuželi o délce 10 stop od dráčka musí uspět v hodu Odolnosti (CON), DC 11,
 jinak utrpí 3 (1d6) bodů ohnivého poškození.
 
-**Spavý spánek.** Dráček je právě v magickém spánku (Spavá plíseň) - je
-bezbranný, nesmí konat akce a potřebuje Zlatý kořen (viz „Záhada spícího
-draka“), aby se uzdravil.
+**Bodavý spánek.** Dráček má ve špičce ocasu uspávací jed. Jednou denně může
+bodnout nějaké svtoření, které si potom hází na Odolnost (CON), DC 11, jinak na
+10 minut usíná.
 :::
 
 ::: dndmonster
@@ -386,5 +376,5 @@ challenge: 1/2
 (1d4 + 1) bodů bodového poškození.
 
 **Zbabělec.** Velkohubý zbabělec. Jakmile Pivec klesne pod polovinu svých
-maximálních bodů života, **uteče** - pryč z lesa co nejrychleji.
+maximálních bodů života, **uteče** co nejrychleji pryč z boje.
 :::
