@@ -33,6 +33,7 @@ ALLMD = $(filter-out $(EXCLUDE_MD),$(wildcard *.md))
 all: $(patsubst %.md,output/%.pdf,$(ALLMD))
 
 output/%.pdf: %.md $(DEPS)
+	@mkdir -p output
 	@echo "building $@ from $<"
 	$(PANDOC) $< $(PANDOCFLAGS) -o $@
 
