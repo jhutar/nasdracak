@@ -25,7 +25,7 @@ tools/dnd-templating/
 ├── filters/tables.lua           # Markdown tables -> DndTable
 ├── filters/cards.lua            # ::: dndspell ::: divs -> DndSpell env (cards only)
 ├── docs/prompt-cleanup-md.md    # reusable Markdown conversion prompt
-├── texmf/tex/latex/dnd -> ../../DND-5e-LaTeX-Template   # SYMLINK, package as-is
+├── texmf/tex/latex/dnd -> ../../../DND-5e-LaTeX-Template  # SYMLINK, package as-is
 └── DND-5e-LaTeX-Template/       # clone, gitignored, created by setup.sh
 ```
 
