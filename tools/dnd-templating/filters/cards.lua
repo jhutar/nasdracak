@@ -104,7 +104,7 @@ local STRINGS = {
   },
   czech = {
     meta = {
-      casting_time = 'Čas vržení',
+      casting_time = 'Sesílací čas',
       range = 'Dosah',
       components = 'Komponenty',
       duration = 'Trvání',
