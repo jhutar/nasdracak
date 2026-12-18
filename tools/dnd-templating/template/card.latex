@@ -16,6 +16,10 @@
 % bg=print by default: the card box covers the page, textures would only
 % slow the build. -V bg=full restores them.
 \usepackage[bg=$if(bg)$$bg$$else$print$endif$,justified]{dnd}
+% The dnd package's (book) layout overrides the A6 card margins with
+% 0.75in/0.46in book margins; restore the compact card geometry so the
+% card box fills the page (and keeps one card on one page).
+\geometry{margin=6mm}
 $if(lang)$
 \usepackage[main=$lang$,english,czech]{babel}
 $endif$
