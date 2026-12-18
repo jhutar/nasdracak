@@ -1,0 +1,65 @@
+% dndcards.sty - A6 card environments for the D&D pandoc card pipeline.
+% Used ONLY by template/card.latex; the adventure pipeline is untouched.
+% Depends on the dnd package (tcolorbox, colors, fonts) loaded first.
+%
+% Layout model: one card = one (almost) full-page tcolorbox on an A6 page.
+% The decorative page border lives in card.latex (tikz, every shipout), so
+% any card type gets the same frame. font sizes are tuned for 105x148mm.
+\ProvidesPackage{dndcards}
+
+% DndSpell: spell card. Title = spell name, statblock body font, tan
+% background with a thin gold frame (played against the page border).
+\newtcolorbox{DndSpell}[1]{%
+  enhanced,
+  breakable=false,          % one card must stay on one page
+  sharp corners,
+  boxrule=0.8pt,
+  colframe=titlegold,
+  colback=statblockbg,
+  boxsep=0pt,
+  top=7pt, bottom=9pt, left=9pt, right=9pt,
+  colbacktitle=statblockbg,
+  coltitle=titlered,
+  fonttitle=\DndFontStatBlockTitle,
+  title={#1}}
+
+% Subtitle under the spell name: "Cantrip · Enchantment" / "Level 2 · Evocation".
+\newcommand{\DndSpellSubtitle}[1]{%
+  \par\noindent{\footnotesize\bfseries\color{titlered}#1}\par\smallskip}
+
+% One metadata row: bold red label + value on the same line.
+% e.g. \DndSpellMeta{Casting Time}{1 action}
+\newcommand{\DndSpellMeta}[2]{%
+  \par\noindent\small\textbf{\color{titlered}#1:}~#2\par}
+
+% Small badge for Concentration / Ritual flags (inline, sit side by side).
+\newcommand{\DndSpellTag}[1]{%
+  \begin{tcolorbox}[nobeforeafter, sharp corners, boxrule=0.5pt,
+    colframe=titlegold, colback=white, boxsep=1pt, left=3pt, right=3pt,
+    top=1pt, bottom=1pt, fontupper=\footnotesize\bfseries, colupper=titlered]
+    #1
+  \end{tcolorbox}\hspace{4pt}}
+
+% Damage line, shown when the spell deals damage. Label and value both come
+% from the Lua filter so they can be localized per document language
+% (e.g. czech: "Poškození: 1k4 psychické").
+% e.g. \DndSpellDamage{Damage:}{1d4 psychic}
+\newcommand{\DndSpellDamage}[2]{%
+  \par\smallskip\noindent{\small\bfseries\color{titlered}#1}~#2\par}
+
+% "How to roll it" strip at the bottom of the card: saving throw ability,
+% the universal 5e save-DC formula, and what happens on a successful save.
+% All text args come from the Lua filter so the strip localizes with the
+% document language. e.g. \DndSpellSave{WIS SAVING THROW}{DC = 8 + ...}
+% {On a successful save:}{no effect}
+\newcommand{\DndSpellSave}[4]{%
+  \par\medskip\noindent
+  \begin{tcolorbox}[sharp corners, boxrule=0.8pt, colframe=rulered,
+    colback=bgtan, boxsep=4pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+    fontupper=\footnotesize, colupper=black]
+    {\bfseries\color{titlered}#1}\par
+    #2\par
+    #3 #4
+  \end{tcolorbox}}
+
+\endinput
