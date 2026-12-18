@@ -99,8 +99,9 @@ tools/dnd-templating/setup.sh    # or: make setup from any adventure directory
    `*.toc`, `*.out`, and commit.
 
 Existing adventures to copy from: `docs/source/dobrodruzstvi/hlubinodul/`
-(several files, English + Czech, book spines) and
-`docs/source/dobrodruzstvi/zlaty_rypacek_dnd/` (single Czech file).
+(several files, English + Czech, book spines),
+`docs/source/dobrodruzstvi/zlaty_rypacek_dnd/` (single Czech file) and
+`docs/source/dobrodruzstvi/pisen_na_rozcesti/` (single Czech one-shot).
 
 ## Build targets (from an adventure directory)
 

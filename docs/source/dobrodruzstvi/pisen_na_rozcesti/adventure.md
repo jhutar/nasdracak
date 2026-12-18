@@ -1,3 +1,9 @@
+---
+title: "Píseň na rozcestí"
+author: "One-shot pro barda na 1. úrovni"
+lang: czech
+---
+
 # Píseň na rozcestí (One-shot pro barda na 1. úrovni)
 
 **Délka hry:** cca 2 hodiny

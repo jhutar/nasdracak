@@ -1,0 +1,7 @@
+# build outputs
+output/
+images/*.pdf
+*.aux
+*.log
+*.toc
+*.out
