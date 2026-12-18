@@ -14,12 +14,16 @@ here, and every adventure picks it up.
 tools/dnd-templating/
 ├── README.md                    # this file
 ├── adventure.mk                 # shared build rules, included by adventures
+├── cards.mk                     # shared build rules for A6 cards (parallel pipeline)
 ├── setup.sh                     # fetch/update the dnd package clone + index
 ├── template/dnd.latex           # pandoc template (preamble: babel, dnd package)
 ├── template/dndboxes.sty        # squarebox (tcolorbox) + dnditem env
 ├── template/dndczech.sty        # \addto\captionsczech{...} Czech 5e strings
+├── template/card.latex          # pandoc template for A6 cards (105x148mm, page border)
+├── template/dndcards.sty        # DndSpell etc. card environments (cards only)
 ├── filters/boxes.lua            # single Lua filter, all divs -> LaTeX envs
 ├── filters/tables.lua           # Markdown tables -> DndTable
+├── filters/cards.lua            # ::: dndspell ::: divs -> DndSpell env (cards only)
 ├── docs/prompt-cleanup-md.md    # reusable Markdown conversion prompt
 ├── texmf/tex/latex/dnd -> ../../DND-5e-LaTeX-Template   # SYMLINK, package as-is
 └── DND-5e-LaTeX-Template/       # clone, gitignored, created by setup.sh
@@ -194,6 +198,27 @@ specific file must exist before the build.
 in `template/dndczech.sty` (standard Czech 5e terminology: Třída brnění, Bodky
 života, Vyznání, ZP, hody odvahy…). Review the file if you translate
 adventures — strings not listed there fall back to English.
+
+## A6 cards (parallel pipeline)
+
+One card = one A6 (105×148mm) PDF page with a gold/red page border.
+Adventure files are untouched — this lives in new files only
+(`template/card.latex`, `template/dndcards.sty`, `filters/cards.lua`,
+`cards.mk`), and a card directory includes `cards.mk` instead of
+`adventure.mk`:
+
+```sh
+cd cards
+make        # output/vicious-mockery.pdf
+```
+
+Card source is a `::: dndspell :::` box (key: value metadata + markdown
+body, same idea as `dndmonster`); the metadata becomes `\DndSpell*`
+commands, the body stays real markdown. The spell card has a "how to roll it"
+strip at the bottom (saving-throw ability + DC formula). Monsters work as-is:
+reuse `::: dndmonster :::` with `boxes.lua` and get the same A6 page border.
+Weapons/items = add a div handler in `cards.lua` + an env in `dndcards.sty`.
+See `cards/README.md` for the full key reference.
 
 ## Printable variant
 
