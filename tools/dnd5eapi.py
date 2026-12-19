@@ -415,6 +415,10 @@ def main(argv=None):
     if renderer is None:
         parser.error(f"unknown collection: {collection}")
 
+    # Also accept cs-CZ shortcuts
+    if args.lang == "cs" or args.lang == "cz":
+        args.lang = "cs-CZ"
+
     opath = override_path(args.lang, collection, index)
     if args.dump_override:
         # Always re-fetch: the dump point is seeding/refreshing the override.
