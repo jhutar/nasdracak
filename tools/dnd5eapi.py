@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Fetch one D&D 5e (2024) resource from dnd5eapi.co and emit a dndmd box.
 
+Collections: monsters → dndmonster, magic-items → dnditem,
+equipment → dndweapon (cards pipeline).
+
 Spec: docs/source/dobrodruzstvi/hlubinodul/docs/dnd5eapi-tool.md
 Stdlib only. One resource per run, output to stdout.
 """
@@ -187,9 +190,82 @@ def render_item(resource):
     return "\n".join(lines) + ("\n\n" + "\n\n".join(desc[1:]) if len(desc) > 1 else "") + "\n:::"
 
 
+def equipment_type_str(resource):
+    """'Martial melee weapon' — most specific equipment category, singularized.
+
+    API categories are plural (['Martial Melee Weapons', 'Weapons', ...]); take
+    the longest (most specific) name, lowercase it and strip the trailing 's'.
+    """
+    names = [c["name"] for c in (resource.get("equipment_categories") or [])]
+    if not names:
+        return ""
+    name = max(names, key=len).lower()
+    if name.endswith("s"):
+        name = name[:-1]
+    return name[:1].upper() + name[1:]
+
+
+def weapon_attack_modifier(resource):
+    """Attack modifier for the roll hint: finesse → 'Strength or Dexterity',
+    other melee → 'Strength', ranged → 'Dexterity'."""
+    cats = " ".join(c["name"].lower()
+                     for c in (resource.get("equipment_categories") or []))
+    props = {p["name"].lower() for p in (resource.get("properties") or [])}
+    if "finesse" in props:
+        return "Strength or Dexterity"
+    if "melee" in cats:
+        return "Strength"
+    return "Dexterity"
+
+
+def weapon_roll_str(resource):
+    """Practical 'How to roll:' hint for a weapon (mirrors the card examples)."""
+    dice = (resource.get("damage") or {}).get("damage_dice") or ""
+    mod = weapon_attack_modifier(resource)
+    return (f"You attack with 1d20 + {mod} Modifier + Proficiency Bonus "
+            f"(if proficient with this weapon) against the target's Armor Class; "
+            f"on a hit you deal damage {dice} + {mod} Modifier")
+
+
+def render_equipment(resource):
+    """Render a weapon resource as a ::: dndweapon card box (cards pipeline).
+
+    Emits the keys the card format supports: name, type, cost, damage, weight,
+    properties, roll. Mastery/range/craft are API-only (no card key); the body
+    description is hand-written (2024 weapons ship with empty description).
+    """
+    damage = resource.get("damage") or {}
+    cost = resource.get("cost") or {}
+    props = [p["name"] for p in (resource.get("properties") or [])]
+
+    lines = ["::: dndweapon", f"name: {resource['name']}"]
+    type_ = equipment_type_str(resource)
+    if type_:
+        lines.append(f"type: {type_}")
+    if cost.get("quantity") is not None:
+        lines.append(f"cost: {cost['quantity']} {cost.get('unit', '')}".strip())
+    if damage.get("damage_dice"):
+        dmg_type = (damage.get("damage_type") or {}).get("name", "").lower()
+        lines.append(f"damage: {damage['damage_dice']} {dmg_type}".strip())
+    if resource.get("weight") is not None:
+        lines.append(f"weight: {resource['weight']} lb")
+    if props:
+        lines.append(f"properties: {', '.join(props)}")
+    if damage.get("damage_dice"):
+        lines.append(f"roll: {weapon_roll_str(resource)}")
+
+    paragraphs = [p for p in (resource.get("description") or [])
+                  + (resource.get("notes") or []) if p]
+    if paragraphs:
+        lines.append("---")
+        return "\n".join(lines) + "\n\n" + "\n\n".join(paragraphs) + "\n:::"
+    return "\n".join(lines) + "\n:::"
+
+
 RENDERERS = {
     "monsters": render_monster,
     "magic-items": render_item,
+    "equipment": render_equipment,
 }
 
 

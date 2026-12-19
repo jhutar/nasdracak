@@ -22,10 +22,11 @@ Path-style target, split on the first `/` → `collection` + `index`:
 ```
 dnd5eapi.py monsters/giant-badger            [--dump-override] [--output dndmd] [--lang cs-CZ]
 dnd5eapi.py magic-items/vorpal-sword         [--dump-override] [--output dndmd] [--lang cs-CZ]
+dnd5eapi.py equipment/shortsword            [--dump-override] [--output dndmd] [--lang cs-CZ]
 ```
 
-- `collection` aligns with the API resource group (`monsters`, `magic-items`);
-  it also selects the renderer.
+- `collection` aligns with the API resource group (`monsters`, `magic-items`,
+  `equipment`); it also selects the renderer.
 - `index` is the API index (canonical; matches the override filename).
 - Renderer chosen from a small **registry** `{collection: render_fn}` so
   "more" later = add an entry (`spells`, …). Unknown collection → error.
@@ -167,6 +168,43 @@ When you use this weapon to attack a creature that has at least one head and rol
 :::
 ```
 
+### `dndweapon` (`equipment/*`)
+
+2024 weapons live in the `equipment` collection (`weapons/shortsword` is not an
+API group). Emits a `::: dndweapon` box for the **cards** pipeline
+(`filters/cards.lua`): key block one key per line, then optional `---` + body.
+
+Key mapping from the 2024 JSON:
+
+| key | source / rule |
+|---|---|
+| `name` | `name` |
+| `type` | most specific `equipment_categories` name (longest), lowercased + singularized. e.g. `Martial Melee Weapons` → `Martial melee weapon` |
+| `cost` | `f"{cost.quantity} {cost.unit}"` (unit `gp`) |
+| `damage` | `f"{damage.damage_dice} {damage.damage_type.name.lower()}"` e.g. `1d6 piercing` |
+| `weight` | `f"{weight} lb"` |
+| `properties` | `properties[].name` joined `", "` (API names are already capitalized: `Finesse, Light`) |
+| `roll` | generated practical hint: `You attack with 1d20 + {mod} Modifier + Proficiency Bonus (if proficient with this weapon) against the target's Armor Class; on a hit you deal damage {dice} + {mod} Modifier`. `mod` = `Strength or Dexterity` (finesse) / `Strength` (other melee) / `Dexterity` (ranged) |
+
+Body: 2024 weapons ship with empty `description`/`notes` → no body is emitted.
+Add one by hand after `---`, or `--dump-override` + edit `description` in the
+override. `mastery`, `range`, `craft`, `utilize` exist in the API but have no
+card key → not emitted.
+
+`dnd5eapi.py equipment/shortsword`
+
+```
+::: dndweapon
+name: Shortsword
+type: Martial melee weapon
+cost: 10 gp
+damage: 1d6 piercing
+weight: 2 lb
+properties: Finesse, Light
+roll: You attack with 1d20 + Strength or Dexterity Modifier + Proficiency Bonus (if proficient with this weapon) against the target's Armor Class; on a hit you deal damage 1d6 + Strength or Dexterity Modifier
+:::
+```
+
 ## 2024 schema notes (vs 2014)
 
 - `armor_class` = `[{value, armor: []}]`, **no `type` field** → cannot tell
@@ -184,7 +222,7 @@ When you use this weapon to attack a creature that has at least one head and rol
 
 - No GraphQL, no batch/multi-index, no name→index resolution, no `--version`
   flag (2024 hardcoded), no other collections beyond `monsters` +
-  `magic-items`.
+  `magic-items` + `equipment`.
 - Output to stdout only (no `--file`).
 - Auto-style is intentionally light; anything the regex misses is fixed by
   editing the override.
