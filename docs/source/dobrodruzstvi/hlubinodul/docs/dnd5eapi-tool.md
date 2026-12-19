@@ -1,9 +1,11 @@
 # dnd5eapi tool — D&D 5e (2024) API → stat-block Markdown
 
-Generator for `::: dndmonster :::` / `::: dnditem :::` blocks. Fetches one
-resource from the [D&D 5e SRD API](https://www.dnd5eapi.co) (2024 edition) and
-emits Markdown matching `filters/boxes.lua`, ready to paste into an adventure.
-Written so a monster/item can be **translated by hand** via an override file.
+Generator for `::: dndmonster :::` / `::: dnditem :::` (adventures,
+`filters/boxes.lua`) and `::: dndweapon :::` / `::: dndspell :::` (cards,
+`filters/cards.lua`) blocks. Fetches one resource from the
+[D&D 5e SRD API](https://www.dnd5eapi.co) (2024 edition) and emits Markdown
+matching the repo's filter pipelines. Written so a monster/item/spell/weapon
+can be **translated by hand** via an override file.
 
 **Status:** implemented in `tools/dnd5eapi.py`.
 
@@ -67,6 +69,48 @@ Read/write rules:
   (create parent dirs). Overwrites an existing file silently.
 - So: `--dump-override` once to seed a file, edit/translate it, and every later
   run of that index reads the edited copy.
+
+## Workflow recipes
+
+Make a translated card (e.g. a Czech spell):
+
+```sh
+python3 tools/dnd5eapi.py spells/vicious-mockery --lang cs-CZ --dump-override
+# edit tools/dnd5eapi-overrides/cs-CZ/spells/vicious-mockery.json:
+#   translate name, casting_time ("1 akce"), damage ("1d4 psychické"),
+#   roll, school, description[] (each element = one body paragraph)
+python3 tools/dnd5eapi.py spells/vicious-mockery --lang cs-CZ --output card \
+  > cards/spell-cs-vicious-mockery.md
+```
+
+File naming: `<kind>-<lang>-<index>.md` (e.g. `spell-en-vicious-mockery.md`,
+`weapon-cs-short-sword.md`). The `<lang>` part is what selects Czech **card
+chrome** in the cards pipeline (`*-cz.md` or `*-cs-*.md` → Czech labels) —
+the frontmatter `lang:` alone is not enough. Validate without TeX:
+`pandoc card.md --template tools/dnd-templating/template/card.latex
+--lua-filter tools/dnd-templating/filters/boxes.lua --lua-filter
+tools/dnd-templating/filters/cards.lua -o /tmp/x.tex`, then grep the
+`\DndCard*` / `\DndHowToRoll` lines.
+
+## Gotchas (learned the hard way)
+
+- **Blank line before `---`**: the keys → body separator is `\n\n---\n\n`.
+  Without it, pandoc (smart typography) turns `---` into an em dash inside
+  the key paragraph and the body is never parsed — silent data loss. The
+  renderers emit it correctly; keep it when hand-editing.
+- **2024 values differ from the 2014-era cards**: `casting_time` `Action` vs
+  `1 action`; spell damage scaling (2024 `1d6` at level 1 vs 2014 `1d4`);
+  weapon costs (2024 shortsword `10 gp` vs `2 gp`); 2024 monster roster
+  (`orc` 404s). The override DB pins the card wording; the raw API is only
+  the seed.
+- **Damage types are data**: shortsword is *piercing*, not slashing — copy
+  `damage_type.name`, don't assume.
+- **Czech dice notation in this repo is `d`, not `k`**: `1d6`, `1d4` (matches
+  the dnd package stat blocks and `dndczech.sty`).
+- Override `description` strings may contain markdown (`*italics*`) — they
+  render as the card body.
+- `--dump-override` overwrites silently; an existing override wins over the
+  network — always edit the JSON, never the rendered output.
 
 ## Output: `dndmd`
 

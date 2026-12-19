@@ -136,11 +136,15 @@ local STRINGS = {
     how_to_roll = 'Jak házet:',
   },
 }
--- Document language for the card chrome.
+-- Document language for the card chrome. Both filenaming conventions are
+-- recognized: old `*-cz.md` and the tool's `*-cs-<index>.md`
+-- (e.g. weapon-cs-short-sword.md). (Pandoc runs Div callbacks before Meta,
+-- so the frontmatter `lang:` is not yet available inside this filter; the
+-- template still reads it for babel/hyphenation.)
 local function detect_lang()
   local files = PANDOC_STATE and PANDOC_STATE.input_files or {}
   local name = files[1] and tostring(files[1]) or ''
-  if name:match('%-cz%.md$') then return 'czech' end
+  if name:match('%-cz%.md$') or name:match('%-cs[%-.]') then return 'czech' end
   return 'english'
 end
 local S = STRINGS[detect_lang()]
