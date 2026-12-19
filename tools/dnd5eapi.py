@@ -165,6 +165,7 @@ def render_monster(resource):
         lines.append(f"challenge: {challenge_str(resource['challenge_rating'])}")
 
     paragraphs = ["---"]
+    paragraphs.extend(p for p in (resource.get("description") or []) if p)
     for field, header in MONSTER_SECTIONS:
         entries = [e for e in (resource.get(field) or [])
                    if e.get("name") and e.get("desc")]
@@ -179,15 +180,20 @@ def render_monster(resource):
 
 
 def render_item(resource):
-    """Render a magic-item resource as a ::: dnditem box."""
+    """Render a magic-item resource as a ::: dnditem box.
+
+    Body prose: override/API `description` (each element = one paragraph) if
+    present, else the API's native `desc[1:]` (desc[0] is the type line).
+    """
     desc = resource.get("desc") or []
     second_line = desc[0] if desc else ""
     rarity = (resource.get("rarity") or {}).get("name", "")
     second_line = f"{second_line}, {rarity.lower()}"
     if resource.get("attunement"):
         second_line += " (requires attunement)"
+    body = [p for p in (resource.get("description") or desc[1:]) if p]
     lines = ["::: dnditem", resource["name"], second_line]
-    return "\n".join(lines) + ("\n\n" + "\n\n".join(desc[1:]) if len(desc) > 1 else "") + "\n:::"
+    return "\n".join(lines) + ("\n\n" + "\n\n".join(body) if body else "") + "\n:::"
 
 
 def equipment_type_str(resource):
@@ -227,12 +233,24 @@ def weapon_roll_str(resource):
             f"on a hit you deal damage {dice} + {mod} Modifier")
 
 
+def weapon_range_str(resource):
+    """'5 ft.' (melee) or '150/600 ft.' (ranged: normal/long)."""
+    rng = resource.get("range") or {}
+    normal = rng.get("normal")
+    if normal is None:
+        return ""
+    if rng.get("long"):
+        return f"{normal}/{rng['long']} ft."
+    return f"{normal} ft."
+
+
 def render_equipment(resource):
     """Render a weapon resource as a ::: dndweapon card box (cards pipeline).
 
     Emits the keys the card format supports: name, type, cost, damage, weight,
-    properties, roll. Mastery/range/craft are API-only (no card key); the body
-    description is hand-written (2024 weapons ship with empty description).
+    properties, range, mastery, roll. craft/utilize are API-only (no card
+    key); the body description is hand-written (2024 weapons ship with empty
+    description).
     """
     damage = resource.get("damage") or {}
     cost = resource.get("cost") or {}
@@ -251,6 +269,12 @@ def render_equipment(resource):
         lines.append(f"weight: {resource['weight']} lb")
     if props:
         lines.append(f"properties: {', '.join(props)}")
+    rng = weapon_range_str(resource)
+    if rng:
+        lines.append(f"range: {rng}")
+    mastery = (resource.get("mastery") or {}).get("name")
+    if mastery:
+        lines.append(f"mastery: {mastery}")
     if damage.get("damage_dice"):
         lines.append(f"roll: {weapon_roll_str(resource)}")
 

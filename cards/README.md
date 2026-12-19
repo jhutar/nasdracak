@@ -53,7 +53,7 @@ Same shape as `dndspell` (key: value block, body after an optional `---`):
 |---|---|
 | `name` | required — weapon name (box title) |
 | `type` | subtitle, e.g. *Martial melee weapon* |
-| `cost` / `weight` / `properties` | metadata rows, fixed order |
+| `cost` / `weight` / `properties` / `range` / `mastery` | metadata rows, fixed order (range e.g. `5 ft.` / `150/600 ft.`, mastery e.g. `Vex`) |
 | `damage` | *Damage: …* line, e.g. `1d6 slashing` |
 | `roll` | the "How to roll:" box, e.g. `You attack with 1d20 + Strength or Dexterity Modifier + Proficiency Bonus (if proficient with this weapon) against the target's Armor Class; on a hit you deal damage 1d6 + Strength or Dexterity Modifier` |
 

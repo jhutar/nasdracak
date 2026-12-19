@@ -108,6 +108,8 @@ local STRINGS = {
       cost = 'Cost',
       weight = 'Weight',
       properties = 'Properties',
+      range = 'Range',
+      mastery = 'Mastery',
     },
     cantrip = 'Cantrip',
     level = 'Level ',
@@ -124,6 +126,8 @@ local STRINGS = {
       cost = 'Cena',
       weight = 'Váha',
       properties = 'Vlastnosti',
+      range = 'Dosah',
+      mastery = 'Mistrovství',
     },
     cantrip = 'Kantrip',
     level = 'Úroveň ',
@@ -162,7 +166,7 @@ local CARDS = {
   },
   dndweapon = {
     env = 'DndWeapon',
-    meta = { 'cost', 'weight', 'properties' },
+    meta = { 'cost', 'weight', 'properties', 'range', 'mastery' },
     subtitle = function(keys)
       return keys.type or ''
     end,

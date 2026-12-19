@@ -71,7 +71,8 @@ Read/write rules:
 - line 2 = `desc[0]` + `", " + rarity.name.lower()` + ` (requires attunement)`
   if `attunement` is true. In 2024 rarity and attunement are **separate
   fields**, not baked into `desc[0]`.
-- rest = `desc[1:]`, each element its own paragraph (blank line between).
+- rest = body prose. API: `desc[1:]`, each element its own paragraph (blank
+  line between). Override: a `description` list replaces `desc[1:]`.
 
 ### `dndmonster` (`monsters/*`)
 
@@ -95,6 +96,7 @@ Key mapping from the 2024 JSON:
 | `senses` | order darkvision/blindsight/tremorsense/truesight/passive_perception; `passive_perception` → `passive Perception N`; others `f"{k} {v}"`; joined `", "`. e.g. `darkvision 60 ft., passive Perception 13` |
 | `languages` | `languages` verbatim, but exact string `None` → `—` (em dash) |
 | `challenge` | from `challenge_rating`; fraction: `0.25→1/4`, `0.5→1/2`, `0.75→3/4`, integer → `n` (`14`, `1`, `0`); other decimals → fall back to trimmed decimal |
+| `description` | optional override-only list (the API has no prose field); each element renders as a leading body paragraph right after `---` |
 
 Ability abbreviations for `saving_throws`: `str dex con int wis cha` →
 `STR DEX CON INT WIS CHA`.
@@ -184,12 +186,15 @@ Key mapping from the 2024 JSON:
 | `damage` | `f"{damage.damage_dice} {damage.damage_type.name.lower()}"` e.g. `1d6 piercing` |
 | `weight` | `f"{weight} lb"` |
 | `properties` | `properties[].name` joined `", "` (API names are already capitalized: `Finesse, Light`) |
+| `range` | `range.normal ft.` (melee: `5 ft.`); `normal/long ft.` when `range.long` present (ranged: `150/600 ft.`) |
+| `mastery` | `mastery.name` (2024 Weapon Mastery, e.g. `Vex`) |
 | `roll` | generated practical hint: `You attack with 1d20 + {mod} Modifier + Proficiency Bonus (if proficient with this weapon) against the target's Armor Class; on a hit you deal damage {dice} + {mod} Modifier`. `mod` = `Strength or Dexterity` (finesse) / `Strength` (other melee) / `Dexterity` (ranged) |
 
 Body: 2024 weapons ship with empty `description`/`notes` → no body is emitted.
-Add one by hand after `---`, or `--dump-override` + edit `description` in the
-override. `mastery`, `range`, `craft`, `utilize` exist in the API but have no
-card key → not emitted.
+To add one, `--dump-override` once, then fill `description` (list of strings,
+**each element = one card-body paragraph**, markdown allowed) and/or `notes` in
+the override — every later run renders them after the `---` separator. `craft`, `utilize` exist in the API but have no card key → not
+emitted.
 
 `dnd5eapi.py equipment/shortsword`
 
@@ -201,6 +206,8 @@ cost: 10 gp
 damage: 1d6 piercing
 weight: 2 lb
 properties: Finesse, Light
+range: 5 ft.
+mastery: Vex
 roll: You attack with 1d20 + Strength or Dexterity Modifier + Proficiency Bonus (if proficient with this weapon) against the target's Armor Class; on a hit you deal damage 1d6 + Strength or Dexterity Modifier
 :::
 ```
