@@ -1,4 +1,5 @@
--- cards.lua — Pandoc Lua filter: ::: dndspell ::: blocks -> A6 card boxes.
+-- cards.lua — Pandoc Lua filter: ::: dndspell ::: / ::: dndweapon ::: blocks
+-- -> A6 card boxes.
 --
 -- Companion to tools/dnd-templating/template/card.latex and
 -- template/dndcards.sty. Run TOGETHER with boxes.lua (dndmonster/dnditem
@@ -17,19 +18,32 @@
 --   concentration: false
 --   ritual: false
 --   damage: 1d4 psychic
---   save: WIS
---   save_success: none
+--   roll: Target rolls a saving throw on WIS against your DC: 8 + ...
 --
 --   ---
 --   Body: regular markdown (description).
 --   :::
 --
--- Keys: name (required), level, school, casting_time, range, components,
--- duration, concentration, ritual, damage, save, save_success.
--- Metadata becomes \DndSpell* commands; the body stays real markdown.
+--   ::: dndweapon
+--   name: Shortsword
+--   type: Martial melee weapon
+--   cost: 2 gp
+--   damage: 1d6 slashing
+--   weight: 2 lb
+--   properties: Finesse, Light
+--   roll: You attack with 1d20 + Strength or Dexterity Modifier + ...
 --
--- New card types later = add a div handler here + an env in dndcards.sty
--- (the page border in card.latex comes for free).
+--   ---
+--   Body: regular markdown (description).
+--   :::
+--
+-- Keys: name (required), plus per-type keys below. Metadata becomes
+-- \DndSpell*/\DndWeapon* commands; `roll` becomes the "How to roll:" strip;
+-- the body stays real markdown.
+--
+-- dndspell keys: name, level, school, casting_time, range, components,
+--   duration, concentration, ritual, damage, roll.
+-- dndweapon keys: name, type, cost, damage, weight, properties, roll.
 
 -- Escape a plain string for use inside a LaTeX argument.
 local function esc(s)
@@ -77,13 +91,13 @@ local function blocktext(el)
   return ''
 end
 
--- Localized card chrome: spell metadata labels, subtitle, badges and the
--- save strip. The active variant is picked from the input filename -- the
--- repo convention for a Czech variant is `*-cz.md` (cf. adventure-cz.md);
--- everything else renders English. (Pandoc runs Div callbacks before Meta,
--- so the frontmatter `lang:` is not yet available inside this filter; the
--- template still reads it for babel/hyphenation.) Czech terms mirror
--- template/dndczech.sty and the adventure translations.
+-- Localized card chrome: metadata labels, subtitle, badges, and the
+-- "How to roll:" strip. The active variant is picked from the input filename
+-- -- the repo convention for a Czech variant is `*-cz.md` (cf.
+-- adventure-cz.md); everything else renders English. (Pandoc runs Div
+-- callbacks before Meta, so the frontmatter `lang:` is not yet available
+-- inside this filter; the template still reads it for babel/hyphenation.)
+-- Czech terms mirror template/dndczech.sty and the adventure translations.
 local STRINGS = {
   english = {
     meta = {
@@ -91,16 +105,15 @@ local STRINGS = {
       range = 'Range',
       components = 'Components',
       duration = 'Duration',
+      cost = 'Cost',
+      weight = 'Weight',
+      properties = 'Properties',
     },
     cantrip = 'Cantrip',
     level = 'Level ',
     tags = { concentration = 'Concentration', ritual = 'Ritual' },
     damage = 'Damage:',
-    saving_throw = 'SAVING THROW',
-    dc_formula = 'DC = 8 + Spellcasting Ability Modifier + Proficiency Bonus',
-    on_success = 'On a successful save:',
-    success = { none = 'no effect', half = 'half damage' },
-    ability = { STR='STR', DEX='DEX', CON='CON', INT='INT', WIS='WIS', CHA='CHA' },
+    how_to_roll = 'How to roll:',
   },
   czech = {
     meta = {
@@ -108,16 +121,15 @@ local STRINGS = {
       range = 'Dosah',
       components = 'Komponenty',
       duration = 'Trvání',
+      cost = 'Cena',
+      weight = 'Váha',
+      properties = 'Vlastnosti',
     },
     cantrip = 'Kantrip',
     level = 'Úroveň ',
     tags = { concentration = 'Soustředění', ritual = 'Rituál' },
     damage = 'Poškození:',
-    saving_throw = 'ZÁCHRANNÝ HOD',
-    dc_formula = 'DC = 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost',
-    on_success = 'Při úspěšném záchranném hodu:',
-    success = { none = 'žádný účinek', half = 'poloviční poškození' },
-    ability = { STR='SÍLA', DEX='ZRUK', CON='KON', INT='INT', WIS='MUD', CHA='KAR' },
+    how_to_roll = 'Jak házet:',
   },
 }
 -- Document language for the card chrome.
@@ -129,8 +141,33 @@ local function detect_lang()
 end
 local S = STRINGS[detect_lang()]
 
--- Metadata rows, in this fixed display order (label text localized via S.meta).
-local META_ORDER = { 'casting_time', 'range', 'components', 'duration' }
+-- Card type configs. Each entry knows how to assemble one card flavour from
+-- its parsed keys; everything else (rule line, "How to roll:" strip, body)
+-- is shared below.
+local CARDS = {
+  dndspell = {
+    env = 'DndSpell',
+    meta = { 'casting_time', 'range', 'components', 'duration' },
+    tags = { 'concentration', 'ritual' },
+    subtitle = function(keys)
+      local sub = {}
+      if keys.level == '0' then
+        sub[#sub + 1] = S.cantrip
+      elseif keys.level then
+        sub[#sub + 1] = S.level .. keys.level
+      end
+      if keys.school then sub[#sub + 1] = keys.school end
+      return table.concat(sub, ' · ')
+    end,
+  },
+  dndweapon = {
+    env = 'DndWeapon',
+    meta = { 'cost', 'weight', 'properties' },
+    subtitle = function(keys)
+      return keys.type or ''
+    end,
+  },
+}
 
 -- Split leading 'key: value' lines off the block text; return keys + the
 -- index of the first non-key line (mirrors boxes.lua dndmonster parsing).
@@ -146,13 +183,12 @@ local function parse_keys(lines)
   return keys, i
 end
 
-local function div(div)
-  local cls = div.classes[1]
-  if not cls or cls ~= 'dndspell' or #div.content == 0 then return nil end
-
+-- Assemble one card: \begin{DndX}{name} + subtitle + metadata + tags +
+-- rule + body + damage line + how-to-roll strip + \end{DndX}.
+local function build(div, cfg)
   local first = div.content[1]
   if not (first and (first.t == 'Para' or first.t == 'Plain')) then
-    pandoc.log.warn('dndspell: first block must be plain key: value lines')
+    pandoc.log.warn(cfg.env .. ': first block must be plain key: value lines')
     return nil
   end
   local lines = {}
@@ -161,7 +197,7 @@ local function div(div)
   end
   local keys = parse_keys(lines)
   if not keys.name then
-    pandoc.log.warn('dndspell: missing required key "name"')
+    pandoc.log.warn(cfg.env .. ': missing required key "name"')
     return nil
   end
 
@@ -175,67 +211,67 @@ local function div(div)
 
   local mid = pandoc.List{}
 
-  -- subtitle: "Cantrip · Enchantment" / "Level 2 · Evocation"
-  local sub = {}
-  if keys.level == '0' then
-    sub[#sub + 1] = S.cantrip
-  elseif keys.level then
-    sub[#sub + 1] = S.level .. keys.level
-  end
-  if keys.school then sub[#sub + 1] = keys.school end
-  if #sub > 0 then
+  -- subtitle: spell "Cantrip · Enchantment" / weapon type, etc.
+  local sub = cfg.subtitle(keys)
+  if sub ~= '' then
     mid[#mid + 1] = pandoc.RawBlock('latex',
-      '\\DndSpellSubtitle{' .. esc(table.concat(sub, ' · ')) .. '}')
+      '\\DndCardSubtitle{' .. esc(sub) .. '}')
   end
 
-  for _, k in ipairs(META_ORDER) do
+  for _, k in ipairs(cfg.meta) do
     if keys[k] then
       mid[#mid + 1] = pandoc.RawBlock('latex',
-        '\\DndSpellMeta{' .. esc(S.meta[k]) .. '}{' .. esc(keys[k]) .. '}')
+        '\\DndCardMeta{' .. esc(S.meta[k] or k) .. '}{' .. esc(keys[k]) .. '}')
     end
   end
 
-  -- concentration / ritual badges
-  local tags = {}
-  for _, k in ipairs({ 'concentration', 'ritual' }) do
-    if keys[k] == 'true' or keys[k] == 'yes' then
-      tags[#tags + 1] = S.tags[k]
+  -- concentration / ritual badges (spells only)
+  if cfg.tags then
+    local tags = {}
+    for _, k in ipairs(cfg.tags) do
+      if keys[k] == 'true' or keys[k] == 'yes' then
+        tags[#tags + 1] = S.tags[k]
+      end
     end
-  end
-  if #tags > 0 then
-    local raw = '\\par\\noindent'
-    for _, t in ipairs(tags) do raw = raw .. '\\DndSpellTag{' .. t .. '}' end
-    mid[#mid + 1] = pandoc.RawBlock('latex', raw)
+    if #tags > 0 then
+      local raw = '\\par\\noindent'
+      for _, t in ipairs(tags) do raw = raw .. '\\DndCardTag{' .. t .. '}' end
+      mid[#mid + 1] = pandoc.RawBlock('latex', raw)
+    end
   end
 
   -- rule separating metadata from the description
-  mid[#mid + 1] = pandoc.RawBlock('latex', '\\par\\medskip\\noindent\\DndMonsterLine')
+  mid[#mid + 1] = pandoc.RawBlock('latex',
+    '\\par\\medskip\\noindent\\DndMonsterLine')
 
   mid:extend(body)
 
-  -- footer: damage line, then the "how to roll it" save strip
+  -- footer: damage line, then the "how to roll" strip
   if keys.damage then
     mid[#mid + 1] = pandoc.RawBlock('latex',
-      '\\DndSpellDamage{' .. esc(S.damage) .. '}{' .. esc(keys.damage) .. '}')
+      '\\DndCardDamage{' .. esc(S.damage) .. '}{' .. esc(keys.damage) .. '}')
   end
-  if keys.save then
-    local ability = S.ability[keys.save:upper()] or keys.save:upper()
-    local success_txt = S.success[keys.save_success or 'none'] or keys.save_success
+  if keys.roll then
     mid[#mid + 1] = pandoc.RawBlock('latex',
-      '\\DndSpellSave{' .. esc(ability .. ' ' .. S.saving_throw) .. '}{' ..
-      esc(S.dc_formula) .. '}{' .. esc(S.on_success) .. '}{' ..
-      esc(success_txt) .. '}')
+      '\\DndHowToRoll{' .. esc(S.how_to_roll) .. '}{' .. esc(keys.roll) .. '}')
   end
 
   div.classes = {}
   div.attributes = {}
   local out = pandoc.List{
-    pandoc.RawBlock('latex', '\\begin{DndSpell}{' .. esc(keys.name) .. '}'),
+    pandoc.RawBlock('latex', '\\begin{' .. cfg.env .. '}{' .. esc(keys.name) .. '}'),
   }
   out:extend(mid)
-  out:insert(pandoc.RawBlock('latex', '\\end{DndSpell}'))
+  out:insert(pandoc.RawBlock('latex', '\\end{' .. cfg.env .. '}'))
   div.content = out
   return div
+end
+
+local function div(div)
+  local cls = div.classes[1]
+  local cfg = CARDS[cls]
+  if not cfg or #div.content == 0 then return nil end
+  return build(div, cfg)
 end
 
 return { Div = div }

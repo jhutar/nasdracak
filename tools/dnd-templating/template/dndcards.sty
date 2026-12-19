@@ -7,8 +7,11 @@
 % any card type gets the same frame. font sizes are tuned for 105x148mm.
 \ProvidesPackage{dndcards}
 
-% DndSpell: spell card. Title = spell name, statblock body font, tan
-% background with a thin gold frame (played against the page border).
+% --- Card frames -----------------------------------------------------------
+% Shared visual for every card type: tan background, thin gold frame
+% (played against the page border), stat-block title font.
+
+% DndSpell: spell card. Title = spell name.
 \newtcolorbox{DndSpell}[1]{%
   enhanced,
   breakable=false,          % one card must stay on one page
@@ -24,43 +27,61 @@
   toptitle=8pt,          % breathing room above the spell name
   title={#1}}
 
-% Subtitle under the spell name: "Cantrip · Enchantment" / "Level 2 · Evocation".
-\newcommand{\DndSpellSubtitle}[1]{%
+% DndWeapon: weapon card. Title = weapon name, same frame as DndSpell.
+\newtcolorbox{DndWeapon}[1]{%
+  enhanced,
+  breakable=false,          % one card must stay on one page
+  sharp corners,
+  boxrule=0.8pt,
+  colframe=titlegold,
+  colback=statblockbg,
+  boxsep=0pt,
+  top=14pt, bottom=9pt, left=9pt, right=9pt,
+  colbacktitle=statblockbg,
+  coltitle=titlered,
+  fonttitle=\DndFontStatBlockTitle,
+  toptitle=8pt,          % breathing room above the weapon name
+  title={#1}}
+
+% --- Shared card helpers (spells, weapons, items...) -----------------------
+
+% Subtitle under the card title: "Cantrip · Enchantment" /
+% "Martial melee weapon".
+\newcommand{\DndCardSubtitle}[1]{%
   \par\noindent{\footnotesize\bfseries\color{titlered}#1}\par\smallskip}
 
 % One metadata row: bold red label + value on the same line.
-% e.g. \DndSpellMeta{Casting Time}{1 action}
-\newcommand{\DndSpellMeta}[2]{%
+% e.g. \DndCardMeta{Casting Time}{1 action}
+\newcommand{\DndCardMeta}[2]{%
   \par\noindent\small\textbf{\color{titlered}#1:}~#2\par}
 
 % Small badge for Concentration / Ritual flags (inline, sit side by side).
-\newcommand{\DndSpellTag}[1]{%
+\newcommand{\DndCardTag}[1]{%
   \begin{tcolorbox}[nobeforeafter, sharp corners, boxrule=0.5pt,
     colframe=titlegold, colback=white, boxsep=1pt, left=3pt, right=3pt,
     top=1pt, bottom=1pt, fontupper=\footnotesize\bfseries, colupper=titlered]
     #1
   \end{tcolorbox}\hspace{4pt}}
 
-% Damage line, shown when the spell deals damage. Label and value both come
+% Damage line, shown when the card deals damage. Label and value both come
 % from the Lua filter so they can be localized per document language
-% (e.g. czech: "Poškození: 1k4 psychické").
-% e.g. \DndSpellDamage{Damage:}{1d4 psychic}
-\newcommand{\DndSpellDamage}[2]{%
+% (e.g. czech: "Poškození: 1d6 sečné").
+% e.g. \DndCardDamage{Damage:}{1d6 slashing}
+\newcommand{\DndCardDamage}[2]{%
   \par\smallskip\noindent{\small\bfseries\color{titlered}#1}~#2\par}
 
-% "How to roll it" strip at the bottom of the card: saving throw ability,
-% the universal 5e save-DC formula, and what happens on a successful save.
-% All text args come from the Lua filter so the strip localizes with the
-% document language. e.g. \DndSpellSave{WIS SAVING THROW}{DC = 8 + ...}
-% {On a successful save:}{no effect}
-\newcommand{\DndSpellSave}[4]{%
+% "How to roll:" strip at the bottom of the card: a practical hint on how
+% to resolve the attack / saving throw for this spell or weapon. Header and
+% text both come from the Lua filter so the strip localizes with the
+% document language.
+% e.g. \DndHowToRoll{How to roll:}{You attack with 1d20 + ...}
+\newcommand{\DndHowToRoll}[2]{%
   \par\medskip\noindent
   \begin{tcolorbox}[sharp corners, boxrule=0.8pt, colframe=rulered,
     colback=bgtan, boxsep=4pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
     fontupper=\footnotesize, colupper=black]
     {\bfseries\color{titlered}#1}\par
-    #2\par
-    #3 #4
+    #2
   \end{tcolorbox}}
 
 \endinput

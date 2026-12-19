@@ -13,8 +13,7 @@ duration: Instantaneous
 concentration: false
 ritual: false
 damage: 1d4 psychic
-save: WIS
-save_success: none
+roll: Target rolls a saving throw on WIS against your DC: 8 + Spellcasting Ability Modifier + Proficiency Bonus
 
 ---
 You unleash a string of insults laced with subtle enchantments at a creature

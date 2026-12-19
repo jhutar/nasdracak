@@ -25,7 +25,7 @@ curl https://www.dnd5eapi.co/api/2014/spells/vicious-mockery
 
 (English). `vicious-mockery-cz.md` is the Czech variant (frontmatter
 `lang: czech`); `make cz` builds just it, `make` builds both. The card
-chrome — metadata labels, *Cantrip/*Damage:*, the save strip — localizes
+chrome — metadata labels, *Cantrip/*Damage:*, the how-to-roll strip — localizes
 via `filters/cards.lua` (`lang` metadata), matching `template/dndczech.sty`.
 
 ## Card format: `::: dndspell`
@@ -41,17 +41,30 @@ Mirrors the `dndmonster` box: a `key: value` block followed by the body
 | `casting_time` / `range` / `components` / `duration` | metadata rows, fixed order |
 | `concentration` / `ritual` | `true`/`yes` → badge on the card |
 | `damage` | *Damage: …* line, e.g. `1d4 psychic` |
-| `save` | ability for the "how to roll it" strip, e.g. `WIS` |
-| `save_success` | `none` → *no effect* / `half` → *half damage* on a successful save |
+| `roll` | the "how to roll it" strip, e.g. `Target rolls a saving throw on WIS against your DC: 8 + Spellcasting Ability Modifier + Proficiency Bonus` |
 
-The strip renders the universal 5e formula:
-`DC = 8 + Spellcasting Ability Modifier + Proficiency Bonus`.
+The strip renders as a `How to roll:` box with your `roll` text — a practical hint on how to resolve the spell (saving throw vs. your DC, spell attack vs. Armor Class, …).
+
+## Weapon cards: `::: dndweapon`
+
+Same shape as `dndspell` (key: value block, body after an optional `---`):
+
+| key | meaning |
+|---|---|
+| `name` | required — weapon name (box title) |
+| `type` | subtitle, e.g. *Martial melee weapon* |
+| `cost` / `weight` / `properties` | metadata rows, fixed order |
+| `damage` | *Damage: …* line, e.g. `1d6 slashing` |
+| `roll` | the "How to roll:" box, e.g. `You attack with 1d20 + Strength or Dexterity Modifier + Proficiency Bonus (if proficient with this weapon) against the target's Armor Class; on a hit you deal damage 1d6 + Strength or Dexterity Modifier` |
+
+`cards/short-sword.md` / `short-sword-cz.md` are working examples.
 
 ## Other card types
 
 - **Monsters** already work: keep the existing `::: dndmonster :::` box,
   `filters/boxes.lua` renders it, `card.latex` gives it the same A6 page
   border. (Body font sizes are the stat-block ones, ~9.5pt — fine for A6.)
-- **Weapons / items**: add a `dndweapon` div handler in `filters/cards.lua`
-  + a `DndWeapon` env in `template/dndcards.sty`, mirroring `dndspell`.
-  The page border comes for free.
+- **Items / other cards**: add a `dndweapon`-style div handler in
+  `filters/cards.lua` (plus an entry in the `CARDS` table there) and a
+  matching env in `template/dndcards.sty`, mirroring `DndWeapon`. The page
+  border comes for free.

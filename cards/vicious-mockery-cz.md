@@ -13,8 +13,7 @@ duration: Okamžitá
 concentration: false
 ritual: false
 damage: 1d4 psychické
-save: WIS
-save_success: none
+roll: Cíl hází záchranný hod na MUD proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost
 
 ---
 Na tvora, kterého vidíš a je v dosahu, vyšleš jemně očarovanou spršku urážek.
