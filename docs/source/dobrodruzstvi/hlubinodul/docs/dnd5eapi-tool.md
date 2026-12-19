@@ -12,7 +12,7 @@ Written so a monster/item can be **translated by hand** via an override file.
 - stdlib only (`argparse`, `urllib.request`, `json`, `pathlib`) — no deps.
 - One resource per run.
 - Output the box to **stdout** (paste into `.md`). `--output dndmd` is the
-  format selector; `dndmd` is the only choice and the default.
+  format selector; `card` wraps it in frontmatter for a standalone card file.
 - PHB-2024 formatting, not the first-draft style in `adventure.md`.
 
 ## CLI
@@ -20,9 +20,9 @@ Written so a monster/item can be **translated by hand** via an override file.
 Path-style target, split on the first `/` → `collection` + `index`:
 
 ```
-dnd5eapi.py monsters/giant-badger            [--dump-override] [--output dndmd] [--lang cs-CZ]
-dnd5eapi.py magic-items/vorpal-sword         [--dump-override] [--output dndmd] [--lang cs-CZ]
-dnd5eapi.py equipment/shortsword            [--dump-override] [--output dndmd] [--lang cs-CZ]
+dnd5eapi.py monsters/giant-badger            [--dump-override] [--output dndmd|card] [--lang cs-CZ]
+dnd5eapi.py magic-items/vorpal-sword         [--dump-override] [--output dndmd|card] [--lang cs-CZ]
+dnd5eapi.py equipment/shortsword            [--dump-override] [--output dndmd|card] [--lang cs-CZ]
 ```
 
 - `collection` aligns with the API resource group (`monsters`, `magic-items`,
@@ -33,6 +33,10 @@ dnd5eapi.py equipment/shortsword            [--dump-override] [--output dndmd] [
 - `--dump-override` writes the fetched JSON to the override path (see below).
 - `--lang` default `cs-CZ` (API has no `cs-CZ` yet → falls back to `en`; the
   point is to translate that dump by hand, possibly contribute back later).
+- `--output` default `dndmd` (box only, paste into `.md`). `card` = the same
+  box wrapped in YAML frontmatter (`title:` from the resource name, `lang:`
+  mapped `cs*→czech`/`en*→english`) — a standalone card file, e.g.
+  `cards/weapon-en-short-sword.md`.
 
 ## API (2024)
 

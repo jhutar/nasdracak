@@ -293,6 +293,17 @@ RENDERERS = {
 }
 
 
+def frontmatter(resource, lang):
+    """YAML frontmatter for a standalone card file: title + babel lang.
+
+    lang codes map: cs* → czech, en* → english, anything else verbatim.
+    """
+    title = resource.get("name", "").replace("\\", "\\\\").replace('"', '\\"')
+    lang_name = "czech" if lang.lower().startswith("cs") else \
+                "english" if lang.lower().startswith("en") else lang
+    return f'---\ntitle: "{title}"\nlang: {lang_name}\n---\n'
+
+
 def main(argv=None):
     """Parse CLI, load override (or fetch), render to stdout."""
     parser = argparse.ArgumentParser(
@@ -300,8 +311,9 @@ def main(argv=None):
     parser.add_argument("target", help="collection/index, e.g. monsters/giant-badger")
     parser.add_argument("--dump-override", action="store_true",
                         help="fetch from API and write raw JSON to the override path")
-    parser.add_argument("--output", choices=["dndmd"], default="dndmd",
-                        help="output format (default: dndmd)")
+    parser.add_argument("--output", choices=["dndmd", "card"], default="dndmd",
+                        help="output format (default: dndmd); card = dndmd box "
+                             "wrapped in YAML frontmatter for a standalone card file")
     parser.add_argument("--lang", default="cs-CZ",
                         help="API lang param / override subdir (default: cs-CZ)")
     args = parser.parse_args(argv)
@@ -324,7 +336,10 @@ def main(argv=None):
     else:
         resource = fetch(collection, index, args.lang)
 
-    print(renderer(resource))
+    out = renderer(resource)
+    if args.output == "card":
+        out = frontmatter(resource, args.lang) + out
+    print(out)
 
 
 if __name__ == "__main__":
