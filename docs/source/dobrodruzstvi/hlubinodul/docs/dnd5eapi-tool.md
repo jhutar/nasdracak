@@ -23,13 +23,14 @@ Path-style target, split on the first `/` → `collection` + `index`:
 dnd5eapi.py monsters/giant-badger            [--dump-override] [--output dndmd|card] [--lang cs-CZ]
 dnd5eapi.py magic-items/vorpal-sword         [--dump-override] [--output dndmd|card] [--lang cs-CZ]
 dnd5eapi.py equipment/shortsword            [--dump-override] [--output dndmd|card] [--lang cs-CZ]
+dnd5eapi.py spells/vicious-mockery          [--dump-override] [--output dndmd|card] [--lang cs-CZ]
 ```
 
 - `collection` aligns with the API resource group (`monsters`, `magic-items`,
-  `equipment`); it also selects the renderer.
+  `equipment`, `spells`); it also selects the renderer.
 - `index` is the API index (canonical; matches the override filename).
 - Renderer chosen from a small **registry** `{collection: render_fn}` so
-  "more" later = add an entry (`spells`, …). Unknown collection → error.
+  "more" later = add an entry. Unknown collection → error.
 - `--dump-override` writes the fetched JSON to the override path (see below).
 - `--lang` default `cs-CZ` (API has no `cs-CZ` yet → falls back to `en`; the
   point is to translate that dump by hand, possibly contribute back later).
@@ -216,6 +217,62 @@ roll: You attack with 1d20 + Strength or Dexterity Modifier + Proficiency Bonus 
 :::
 ```
 
+### `dndspell` (`spells/*`)
+
+Emits a `::: dndspell` box for the **cards** pipeline. Display strings are
+curated, so the override may give scalar fields as final strings instead of
+API objects: `damage` (e.g. `1d4 psychic`), `school` (name), `components`
+(`V, S`). Missing `roll` falls back to a generated saving-throw hint from
+`dc` (`Target rolls a saving throw on {ABILITY} against your DC: 8 + …`).
+
+Key mapping from the 2024 JSON + override notes:
+
+| key | source / rule |
+|---|---|
+| `name` | `name` |
+| `level` | raw (0 → card *Cantrip*) |
+| `school` | `school.name` (or string override) |
+| `casting_time` | verbatim — 2024 API says `Action`, the 2014-derived cards use `1 action`; set in override |
+| `range` / `duration` | verbatim |
+| `components` | list joined `", "` (or string override) |
+| `concentration` / `ritual` | bool → `true`/`false` |
+| `damage` | string override verbatim, else `damage_at_(character|slot)_level.1 + damage_type.name.lower()` |
+| `roll` | string override verbatim, else generated from `dc` |
+| `description` | body after `---`; list = one paragraph per element, single string = one paragraph |
+
+`dnd5eapi.py spells/vicious-mockery`
+
+```
+::: dndspell
+name: Vicious Mockery
+level: 0
+school: Enchantment
+casting_time: 1 action
+range: 60 feet
+components: V
+duration: Instantaneous
+concentration: false
+ritual: false
+damage: 1d4 psychic
+roll: Target rolls a saving throw on WIS against your DC: 8 + Spellcasting Ability Modifier + Proficiency Bonus
+
+---
+
+You unleash a string of insults laced with subtle enchantments at a creature you can see within range. If the target can hear you (though it need not understand you), it must succeed on a Wisdom saving throw or take 1d4 psychic damage and have disadvantage on the next attack roll it makes before the end of its next turn.
+
+*The damage increases by 1d4 when you reach 5th level (2d4), 11th level (3d4), and 17th level (4d4).*
+:::
+```
+
+### Override escape hatches
+
+Card renderers prefer curated override strings over derived ones: `equipment`
+honors a string `type`, `roll` and `weight` (e.g. `1 kg`) — otherwise `type`
+is derived from categories, `roll` generated from the attack template,
+`weight` gets `lb`. `spells` honors string `damage`, `school`, `components`,
+`roll`. Omit/empty out `range`/`mastery` to drop those lines (e.g.
+pre-2024-style cards).
+
 ## 2024 schema notes (vs 2014)
 
 - `armor_class` = `[{value, armor: []}]`, **no `type` field** → cannot tell
@@ -233,7 +290,7 @@ roll: You attack with 1d20 + Strength or Dexterity Modifier + Proficiency Bonus 
 
 - No GraphQL, no batch/multi-index, no name→index resolution, no `--version`
   flag (2024 hardcoded), no other collections beyond `monsters` +
-  `magic-items` + `equipment`.
+  `magic-items` + `equipment` + `spells`.
 - Output to stdout only (no `--file`).
 - Auto-style is intentionally light; anything the regex misses is fixed by
   editing the override.

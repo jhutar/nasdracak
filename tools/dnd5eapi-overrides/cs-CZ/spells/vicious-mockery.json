@@ -1,0 +1,42 @@
+{
+  "index": "vicious-mockery",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    }
+  ],
+  "components": [
+    "V"
+  ],
+  "concentration": false,
+  "damage": "1d4 psychické",
+  "description": [
+    "Na tvora, kterého vidíš a je v dosahu, vyšleš jemně očarovanou spršku urážek. Pokud tě cíl slyší (nemusí ti nutně rozumět), musí uspět v záchranném hodu na Moudrost, jinak utrpí 1d4 psychického zranění a má nevýhodu k jednomu dalšímu hodu na útok, který provede do konce svého příštího tahu.",
+    "*Poškození se zvýší o 1d4, když dosáhneš 5. úrovně (2d4), 11. úrovně (3d4) a 17. úrovně (4d4).*"
+  ],
+  "duration": "Okamžitá",
+  "level": 0,
+  "name": "Jízlivý výsměch",
+  "range": "60 stop",
+  "ritual": false,
+  "school": {
+    "index": "enchantment",
+    "name": "Očarování",
+    "url": "/api/2024/magic-schools/enchantment"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/vicious-mockery",
+  "dc": {
+    "dc_type": {
+      "index": "wis",
+      "name": "WIS",
+      "url": "/api/2024/ability-scores/wis"
+    },
+    "dc_success": "none"
+  },
+  "subclasses": [],
+  "roll": "Cíl hází záchranný hod na MUD proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost"
+}

@@ -2,7 +2,7 @@
 """Fetch one D&D 5e (2024) resource from dnd5eapi.co and emit a dndmd box.
 
 Collections: monsters → dndmonster, magic-items → dnditem,
-equipment → dndweapon (cards pipeline).
+equipment → dndweapon, spells → dndspell (cards pipeline).
 
 Spec: docs/source/dobrodruzstvi/hlubinodul/docs/dnd5eapi-tool.md
 Stdlib only. One resource per run, output to stdout.
@@ -197,11 +197,14 @@ def render_item(resource):
 
 
 def equipment_type_str(resource):
-    """'Martial melee weapon' — most specific equipment category, singularized.
+    """'Martial melee weapon' — override `type` verbatim, else the most
+    specific equipment category, singularized.
 
     API categories are plural (['Martial Melee Weapons', 'Weapons', ...]); take
     the longest (most specific) name, lowercase it and strip the trailing 's'.
     """
+    if isinstance(resource.get("type"), str) and resource["type"]:
+        return resource["type"]
     names = [c["name"] for c in (resource.get("equipment_categories") or [])]
     if not names:
         return ""
@@ -265,7 +268,9 @@ def render_equipment(resource):
     if damage.get("damage_dice"):
         dmg_type = (damage.get("damage_type") or {}).get("name", "").lower()
         lines.append(f"damage: {damage['damage_dice']} {dmg_type}".strip())
-    if resource.get("weight") is not None:
+    if isinstance(resource.get("weight"), str):
+        lines.append(f"weight: {resource['weight']}")
+    elif resource.get("weight") is not None:
         lines.append(f"weight: {resource['weight']} lb")
     if props:
         lines.append(f"properties: {', '.join(props)}")
@@ -275,14 +280,97 @@ def render_equipment(resource):
     mastery = (resource.get("mastery") or {}).get("name")
     if mastery:
         lines.append(f"mastery: {mastery}")
-    if damage.get("damage_dice"):
-        lines.append(f"roll: {weapon_roll_str(resource)}")
+    roll = resource.get("roll") or (weapon_roll_str(resource) if damage.get("damage_dice") else "")
+    if roll:
+        lines.append(f"roll: {roll}")
 
     paragraphs = [p for p in (resource.get("description") or [])
                   + (resource.get("notes") or []) if p]
     if paragraphs:
-        lines.append("---")
-        return "\n".join(lines) + "\n\n" + "\n\n".join(paragraphs) + "\n:::"
+        return "\n".join(lines) + "\n\n---\n\n" + "\n\n".join(paragraphs) + "\n:::"
+    return "\n".join(lines) + "\n:::"
+
+
+def spell_components_str(components):
+    """'V, S' — list from the API, or a pre-formatted string verbatim."""
+    if isinstance(components, str):
+        return components
+    return ", ".join(components or [])
+
+
+def spell_damage_str(damage):
+    """'1d6 psychic' from the API damage object; a string override verbatim.
+
+    2024 uses damage_at_character_level, 2014 damage_at_slot_level; take the
+    level-1 dice (or the first available) + lowercase damage-type name.
+    """
+    if isinstance(damage, str):
+        return damage
+    if isinstance(damage, dict):
+        dice = damage.get("damage_at_character_level") or \
+               damage.get("damage_at_slot_level") or {}
+        dmg = dice.get("1") or next(iter(dice.values()), "")
+        dmg_type = (damage.get("damage_type") or {}).get("name", "")
+        if dmg and dmg_type:
+            return f"{dmg} {dmg_type.lower()}"
+        return dmg
+    return ""
+
+
+def spell_roll_str(resource):
+    """Practical saving-throw hint from `dc` (2024), when no curated roll."""
+    dc = resource.get("dc") or {}
+    ability = (dc.get("dc_type") or {}).get("name", "")
+    if not ability:
+        return ""
+    return (f"Target rolls a saving throw on {ability} against your DC: "
+            f"8 + Spellcasting Ability Modifier + Proficiency Bonus")
+
+
+def paragraphs_str(value):
+    """Prose paragraphs: a list as-is, a single string → one paragraph."""
+    if isinstance(value, str):
+        return [value] if value.strip() else []
+    return [p for p in value if p]
+
+
+def render_spell(resource):
+    """Render a spell resource as a ::: dndspell card box.
+
+    Most display strings are curated (casting_time wording, damage, roll,
+    school/name translation) — the whole resource is replaceable via override,
+    and scalar fields may be given as final strings instead of API objects
+    (damage, school, components). `roll` falls back to a generated
+    saving-throw hint from `dc`.
+    """
+    school = resource.get("school")
+    school_name = school.get("name") if isinstance(school, dict) else school
+
+    lines = ["::: dndspell", f"name: {resource['name']}"]
+    if resource.get("level") is not None:
+        lines.append(f"level: {resource['level']}")
+    if school_name:
+        lines.append(f"school: {school_name}")
+    for key in ("casting_time", "range"):
+        if resource.get(key):
+            lines.append(f"{key}: {resource[key]}")
+    if resource.get("components"):
+        lines.append(f"components: {spell_components_str(resource['components'])}")
+    if resource.get("duration"):
+        lines.append(f"duration: {resource['duration']}")
+    for key in ("concentration", "ritual"):
+        if resource.get(key) is not None:
+            lines.append(f"{key}: {'true' if resource[key] else 'false'}")
+    dmg = spell_damage_str(resource.get("damage"))
+    if dmg:
+        lines.append(f"damage: {dmg}")
+    roll = resource.get("roll") or spell_roll_str(resource)
+    if roll:
+        lines.append(f"roll: {roll}")
+
+    paragraphs = paragraphs_str(resource.get("description"))
+    if paragraphs:
+        return "\n".join(lines) + "\n\n---\n\n" + "\n\n".join(paragraphs) + "\n:::"
     return "\n".join(lines) + "\n:::"
 
 
@@ -290,6 +378,7 @@ RENDERERS = {
     "monsters": render_monster,
     "magic-items": render_item,
     "equipment": render_equipment,
+    "spells": render_spell,
 }
 
 
