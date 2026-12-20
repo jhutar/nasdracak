@@ -84,8 +84,7 @@
   "damage_vulnerabilities": [],
   "dexterity": 14,
   "description": [
-    "Dlouhé, červovité tělo pokrývá šedavá, gumovitá kůže, která na hřbetě ztvrdla do plátů drsného pískovce, zatímco břicho zůstává světlejší a měkčí. Zbarvení a textura dokonale splývají se skalním masivem, takže tvor splyne s podložím, dokud se nepohne.",
-    "Místo hlavy se z předního konce těla rozvíjí čtveřice svalnatých, neustále se vlnících chapadel zakončených ostrými háčky; mezi nimi cvaká masivní rohovinový zobák, z něhož odkapává sliz."
+    "Dlouhé, červovité tělo s gumovou kůží, na hřbetě ztvrdlou do pevných plátů. Šedavé zbarvení a textura kůže dokonale splývají se skalním masivem. Místo hlavy má na předním konci těla čtveřici svalnatých chapadel zakončených ostrými háčky; mezi nimi cvaká masivní rohovinový zobák, z něhož odkapává sliz."
   ],
   "hit_dice": "12d8",
   "hit_points": 54,
