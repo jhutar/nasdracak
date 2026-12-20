@@ -1,0 +1,128 @@
+{
+  "index": "grick",
+  "actions": [
+    {
+      "damage": [],
+      "name": "Vícenásobný útok",
+      "desc": "Červivec provede jeden útok Zobákem a jeden útok Chapadly.",
+      "multiattack_type": "actions",
+      "actions": [
+        {
+          "action_name": "Beak",
+          "count": "1",
+          "type": "melee"
+        },
+        {
+          "action_name": "Tentacles",
+          "count": "1",
+          "type": "melee"
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "name": "Zobák",
+      "desc": "*Útok na blízko.* +4, dosah 5 stop. *Zásah.* 9 (2d6 + 2) bodné poškození.",
+      "damage": [
+        {
+          "damage_type": {
+            "index": "piercing",
+            "name": "Bodné",
+            "url": "/api/2024/damage-types/piercing"
+          },
+          "damage_dice": "2d6+2"
+        }
+      ],
+      "attack_bonus": 4,
+      "actions": [],
+      "attacks": []
+    },
+    {
+      "name": "Chapadla",
+      "desc": "*Útok na blízko.* +4, dosah 5 stop. *Zásah.* 7 (1d10 + 2) sečné poškození. Pokud je cíl Střední nebo menší tvor, má stav Chycení (DC 12 pro únik) ze všech čtyř chapadel.",
+      "damage": [
+        {
+          "damage_type": {
+            "index": "slashing",
+            "name": "Sečné",
+            "url": "/api/2024/damage-types/slashing"
+          },
+          "damage_dice": "1d10+2"
+        }
+      ],
+      "dc": {
+        "dc_type": {
+          "index": "str",
+          "name": "STR",
+          "url": "/api/2024/ability-scores/str"
+        },
+        "dc_value": 12,
+        "success_type": "none"
+      },
+      "attack_bonus": 4,
+      "actions": [],
+      "attacks": []
+    }
+  ],
+  "alignment": "bez přesvědčení",
+  "armor_class": [
+    {
+      "value": 14,
+      "armor": [
+        {
+          "name": "přirozená zbroj"
+        }
+      ]
+    }
+  ],
+  "challenge_rating": 2,
+  "charisma": 5,
+  "condition_immunities": [],
+  "constitution": 11,
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "dexterity": 14,
+  "description": [
+    "Dlouhé, červovité tělo pokrývá šedavá, gumovitá kůže, která na hřbetě ztvrdla do plátů drsného pískovce, zatímco břicho zůstává světlejší a měkčí. Zbarvení a textura dokonale splývají se skalním masivem, takže tvor splyne s podložím, dokud se nepohne.",
+    "Místo hlavy se z předního konce těla rozvíjí čtveřice svalnatých, neustále se vlnících chapadel zakončených ostrými háčky; mezi nimi cvaká masivní rohovinový zobák, z něhož odkapává sliz."
+  ],
+  "hit_dice": "12d8",
+  "hit_points": 54,
+  "hit_points_roll": "12d8",
+  "image": "/api/images/monsters/grick.png",
+  "intelligence": 3,
+  "languages": "None",
+  "legendary_actions": [],
+  "name": "Červivec",
+  "proficiencies": [
+    {
+      "value": 4,
+      "proficiency": {
+        "index": "skill-stealth",
+        "name": "Skill: Nenápadnost",
+        "url": "/api/2024/proficiencies/skill-stealth"
+      }
+    }
+  ],
+  "proficiency_bonus": 2,
+  "senses": {
+    "darkvision": "60 stop",
+    "passive_perception": 12
+  },
+  "size": "Střední",
+  "special_abilities": [],
+  "speed": {
+    "walk": "30 stop",
+    "climb": "30 stop"
+  },
+  "strength": 14,
+  "type": "zrůda",
+  "updated_at": "2026-09-22T23:01:02.696Z",
+  "url": "/api/2024/monsters/grick",
+  "wisdom": 14,
+  "xp": 450,
+  "bonus_actions": [],
+  "reactions": [],
+  "forms": []
+}
