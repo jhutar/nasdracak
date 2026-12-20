@@ -13,7 +13,7 @@ duration: Okamžitá
 concentration: false
 ritual: false
 damage: 1d4 psychické
-roll: Cíl hází záchranný hod na MUD proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost
+roll: Cíl hází záchranný hod na MOU proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost
 
 ---
 

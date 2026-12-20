@@ -12,7 +12,7 @@ components: V, P, M
 duration: 24 hodin
 concentration: false
 ritual: false
-roll: Cíl hází záchranný hod na MUD proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost
+roll: Cíl hází záchranný hod na MOU proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost
 
 ---
 
