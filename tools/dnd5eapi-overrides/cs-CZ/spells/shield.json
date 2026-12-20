@@ -1,0 +1,38 @@
+{
+  "index": "shield",
+  "casting_time": "Reakce, kterou provedeš, když tě zasáhne hod na útok nebo když tě zacílí kouzlo Magická střela",
+  "classes": [
+    {
+      "index": "sorcerer",
+      "name": "Sorcerer",
+      "url": "/api/2024/classes/sorcerer"
+    },
+    {
+      "index": "wizard",
+      "name": "Wizard",
+      "url": "/api/2024/classes/wizard"
+    }
+  ],
+  "components": [
+    "V",
+    "P"
+  ],
+  "concentration": false,
+  "description": [
+    "Nepostřehnutelná bariéra magické síly tě chrání. Do začátku svého příštího tahu máš bonus +5 k OČ, včetně proti útoku, který kouzlo vyvolal, a kouzlo Magická střela ti nezpůsobí žádné poškození."
+  ],
+  "duration": "1 kolo",
+  "level": 1,
+  "name": "Štít",
+  "range": "Ty sám",
+  "ritual": false,
+  "school": {
+    "index": "abjuration",
+    "name": "Ochrana",
+    "url": "/api/2024/magic-schools/abjuration"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/shield",
+  "subclasses": [],
+  "roll": "Po zásahu útokem nebo zacílení kouzlem Magická střela si do začátku svého příštího tahu započítej +5 k OČ; Magická střela ti nezpůsobí žádné poškození"
+}

@@ -1,0 +1,48 @@
+{
+  "index": "speak-with-animals",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    },
+    {
+      "index": "druid",
+      "name": "Druid",
+      "url": "/api/2024/classes/druid"
+    },
+    {
+      "index": "ranger",
+      "name": "Ranger",
+      "url": "/api/2024/classes/ranger"
+    },
+    {
+      "index": "warlock",
+      "name": "Warlock",
+      "url": "/api/2024/classes/warlock"
+    }
+  ],
+  "components": [
+    "V",
+    "P"
+  ],
+  "concentration": false,
+  "description": [
+    "Po dobu trvání rozumíš Zvířatům a verbálně s nimi dokážeš komunikovat a můžeš s nimi použít libovolné možnosti dovedností akce Ovlivnění.",
+    "Většina Zvířat nemá mnoho co říct k tématům, která se netýkají přežití nebo společnosti, ale minimálně ti Zvíře může poskytnout informace o blízkých místech a nestvůrách, včetně toho, co vnímalo během posledního dne."
+  ],
+  "duration": "10 minut",
+  "level": 1,
+  "name": "Mluv se zvířaty",
+  "range": "Ty sám",
+  "ritual": true,
+  "school": {
+    "index": "divination",
+    "name": "Věštění",
+    "url": "/api/2024/magic-schools/divination"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/speak-with-animals",
+  "subclasses": []
+}

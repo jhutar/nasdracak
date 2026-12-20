@@ -1,0 +1,36 @@
+{
+  "index": "druidcraft",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "druid",
+      "name": "Druid",
+      "url": "/api/2024/classes/druid"
+    }
+  ],
+  "components": [
+    "V",
+    "P"
+  ],
+  "concentration": false,
+  "description": [
+    "Zašeptáš duchům přírody a v dosahu vytvoříš jeden z následujících účinků.",
+    "**Předpověď počasí.** Vytvoříš drobný, neškodný smyslový účinek, který předpovídá, jaké bude počasí na tvém místě během příštích 24 hodin. Účinek se může projevit jako zlatá koule pro jasné nebe, mrak pro déšť, padající sněhové vločky pro sníh a podobně. Tento účinek trvá 1 kolo.",
+    "**Rozkvět.** Okamžitě rozkvete květina, otevře se semeník nebo vyraší listové poupě.",
+    "**Smyslový účinek.** Vytvoříš neškodný smyslový účinek, jako jsou padající listí, přízrační tančící víly, mírný vánek, zvuk zvířete nebo slabý pach skunka. Účinek se musí vejít do krychle o hraně 5 stop.",
+    "**Hra s ohněm.** Zapálíš nebo zhasneš svíčku, pochodeň nebo táborák."
+  ],
+  "duration": "Okamžitá",
+  "level": 0,
+  "name": "Druidské kouzlení",
+  "range": "30 stop",
+  "ritual": false,
+  "school": {
+    "index": "transmutation",
+    "name": "Transmutace",
+    "url": "/api/2024/magic-schools/transmutation"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/druidcraft",
+  "subclasses": []
+}

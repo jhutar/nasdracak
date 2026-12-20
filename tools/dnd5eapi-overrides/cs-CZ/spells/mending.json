@@ -1,0 +1,55 @@
+{
+  "index": "mending",
+  "casting_time": "1 minuta",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    },
+    {
+      "index": "cleric",
+      "name": "Cleric",
+      "url": "/api/2024/classes/cleric"
+    },
+    {
+      "index": "druid",
+      "name": "Druid",
+      "url": "/api/2024/classes/druid"
+    },
+    {
+      "index": "sorcerer",
+      "name": "Sorcerer",
+      "url": "/api/2024/classes/sorcerer"
+    },
+    {
+      "index": "wizard",
+      "name": "Wizard",
+      "url": "/api/2024/classes/wizard"
+    }
+  ],
+  "components": [
+    "V",
+    "P",
+    "M"
+  ],
+  "material": "dva magnetovce",
+  "concentration": false,
+  "description": [
+    "Toto kouzlo opraví jediné prasknutí nebo trhlinu v předmětu, kterého se dotkneš, například přetržený článek řetězu, dvě půlky zlomeného klíče, roztržený plášť nebo děravý měch na víno. Dokud není trhlina v žádném rozměru větší než 1 stopa, opravíš ji, aniž by po ní zůstala sebemenší stopa.",
+    "Kouzlo dokáže fyzicky opravit magický předmět, ale nedokáže takovému předmětu vrátit magii."
+  ],
+  "duration": "Okamžitá",
+  "level": 0,
+  "name": "Oprava",
+  "range": "Dotek",
+  "ritual": false,
+  "school": {
+    "index": "transmutation",
+    "name": "Transmutace",
+    "url": "/api/2024/magic-schools/transmutation"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/mending",
+  "subclasses": []
+}

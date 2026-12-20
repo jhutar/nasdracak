@@ -1,0 +1,42 @@
+{
+  "index": "dissonant-whispers",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    }
+  ],
+  "components": [
+    "V"
+  ],
+  "concentration": false,
+  "damage": "3d6 psychické",
+  "description": [
+    "Jeden tvor dle tvé volby, kterého vidíš v dosahu, uslyší v mysli disonantní melodii. Cíl si hodí záchranný hod na Moudrost. Při neúspěchu utrpí 3d6 psychického poškození a musí okamžitě použít svou Reakci, pokud ji má k dispozici, aby se od tebe vzdálil co nejdál, nejbezpečnější cestou.",
+    "Při úspěšném záchranném hodu utrpí cíl pouze poloviční poškození."
+  ],
+  "duration": "Okamžitá",
+  "level": 1,
+  "name": "Disonantní šepoty",
+  "range": "60 stop",
+  "ritual": false,
+  "school": {
+    "index": "enchantment",
+    "name": "Očarování",
+    "url": "/api/2024/magic-schools/enchantment"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/dissonant-whispers",
+  "dc": {
+    "dc_type": {
+      "index": "wis",
+      "name": "WIS",
+      "url": "/api/2024/ability-scores/wis"
+    },
+    "dc_success": "half"
+  },
+  "subclasses": [],
+  "roll": "Cíl hází záchranný hod na MUD proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost; při úspěchu utrpí poloviční poškození"
+}

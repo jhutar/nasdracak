@@ -1,0 +1,36 @@
+{
+  "index": "produce-flame",
+  "casting_time": "1 bonusová akce",
+  "classes": [
+    {
+      "index": "druid",
+      "name": "Druid",
+      "url": "/api/2024/classes/druid"
+    }
+  ],
+  "components": [
+    "V",
+    "P"
+  ],
+  "concentration": false,
+  "damage": "1d8 ohnivé",
+  "description": [
+    "V ruce se objeví plápolající plamen a po dobu trvání tam zůstane. Dokud tam je, plamen nevyzařuje teplo a nic nezapaluje, vrhá Jasné světlo v okruhu 20 stop a Slabé světlo dalších 20 stop. Kouzlo skončí, pokud ho sesíláš znovu.",
+    "Dokud kouzlo trvá, můžeš Magickou akcí vrhnout oheň po tvorovi nebo předmětu do 60 stop od sebe. Proveď hod na útok kouzlem na dálku. Při zásahu cíl utrpí 1d8 ohnivého poškození.",
+    "*Vylepšení triku.* Poškození se zvýší o 1d8, když dosáhneš 5. úrovně (2d8), 11. úrovně (3d8) a 17. úrovně (4d8)."
+  ],
+  "duration": "10 minut",
+  "level": 0,
+  "name": "Vytvoř plamen",
+  "range": "Ty sám",
+  "ritual": false,
+  "school": {
+    "index": "conjuration",
+    "name": "Vyvolávání",
+    "url": "/api/2024/magic-schools/conjuration"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/produce-flame",
+  "subclasses": [],
+  "roll": "Útočíš hodem 1d20 + Modifikátor sesílací vlastnosti + Bonus za zdatnost proti Třídě brnění cíle; při zásahu způsobíš 1d8 ohnivého poškození"
+}

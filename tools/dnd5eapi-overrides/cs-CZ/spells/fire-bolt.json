@@ -1,0 +1,40 @@
+{
+  "index": "fire-bolt",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "sorcerer",
+      "name": "Sorcerer",
+      "url": "/api/2024/classes/sorcerer"
+    },
+    {
+      "index": "wizard",
+      "name": "Wizard",
+      "url": "/api/2024/classes/wizard"
+    }
+  ],
+  "components": [
+    "V",
+    "P"
+  ],
+  "concentration": false,
+  "damage": "1d10 ohnivé",
+  "description": [
+    "Po tvorovi nebo předmětu v dosahu vrhneš jiskru ohně. Proveď hod na útok kouzlem na dálku proti cíli. Při zásahu cíl utrpí 1d10 ohnivého poškození. Hořlavý předmět zasažený tímto kouzlem začne hořet, pokud ho nikdo nenosí nebo nenese.",
+    "*Vylepšení triku.* Poškození se zvýší o 1d10, když dosáhneš 5. úrovně (2d10), 11. úrovně (3d10) a 17. úrovně (4d10)."
+  ],
+  "duration": "Okamžitá",
+  "level": 0,
+  "name": "Ohnivá střela",
+  "range": "120 stop",
+  "ritual": false,
+  "school": {
+    "index": "evocation",
+    "name": "Zaklínání",
+    "url": "/api/2024/magic-schools/evocation"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/fire-bolt",
+  "subclasses": [],
+  "roll": "Útočíš hodem 1d20 + Modifikátor sesílací vlastnosti + Bonus za zdatnost proti Třídě brnění cíle; při zásahu způsobíš 1d10 ohnivého poškození"
+}

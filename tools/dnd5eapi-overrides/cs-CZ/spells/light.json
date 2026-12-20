@@ -1,0 +1,49 @@
+{
+  "index": "light",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    },
+    {
+      "index": "cleric",
+      "name": "Cleric",
+      "url": "/api/2024/classes/cleric"
+    },
+    {
+      "index": "sorcerer",
+      "name": "Sorcerer",
+      "url": "/api/2024/classes/sorcerer"
+    },
+    {
+      "index": "wizard",
+      "name": "Wizard",
+      "url": "/api/2024/classes/wizard"
+    }
+  ],
+  "components": [
+    "V",
+    "M"
+  ],
+  "material": "světluška nebo fosforeskující mech",
+  "concentration": false,
+  "description": [
+    "Dotkneš se jednoho předmětu Velké či menší velikosti, který nemá na sobě nebo u sebe nikdo jiný. Dokud kouzlo trvá, předmět vrhá Jasné světlo v okruhu 20 stop a Slabé světlo dalších 20 stop. Světlo může mít libovolnou barvu.",
+    "Zakrytí předmětu něčím neprůhledným světlo zablokuje. Kouzlo skončí, pokud ho sesíláš znovu."
+  ],
+  "duration": "1 hodina",
+  "level": 0,
+  "name": "Světlo",
+  "range": "Dotek",
+  "ritual": false,
+  "school": {
+    "index": "evocation",
+    "name": "Zaklínání",
+    "url": "/api/2024/magic-schools/evocation"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/light",
+  "subclasses": []
+}

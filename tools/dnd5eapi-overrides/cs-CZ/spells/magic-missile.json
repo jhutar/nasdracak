@@ -1,0 +1,39 @@
+{
+  "index": "magic-missile",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "sorcerer",
+      "name": "Sorcerer",
+      "url": "/api/2024/classes/sorcerer"
+    },
+    {
+      "index": "wizard",
+      "name": "Wizard",
+      "url": "/api/2024/classes/wizard"
+    }
+  ],
+  "components": [
+    "V",
+    "P"
+  ],
+  "concentration": false,
+  "damage": "1d4 + 1 silové (za šíp)",
+  "description": [
+    "Vytvoříš tři zářící šípy magické síly. Každý šíp zasáhne tvora dle tvé volby, kterého vidíš v dosahu. Šíp způsobí cíli 1d4 + 1 silového poškození. Šípy zasáhnou všechny současně a můžeš je nasměrovat na jednoho tvora nebo na několik."
+  ],
+  "duration": "Okamžitá",
+  "level": 1,
+  "name": "Magická střela",
+  "range": "120 stop",
+  "ritual": false,
+  "school": {
+    "index": "evocation",
+    "name": "Zaklínání",
+    "url": "/api/2024/magic-schools/evocation"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/magic-missile",
+  "subclasses": [],
+  "roll": "Šípy vždy zasáhnou (bez hodu na útok): za každý šíp si hoď 1d4 + 1 silového poškození"
+}

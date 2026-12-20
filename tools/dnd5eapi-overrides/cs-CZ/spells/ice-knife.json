@@ -1,0 +1,54 @@
+{
+  "index": "ice-knife",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "druid",
+      "name": "Druid",
+      "url": "/api/2024/classes/druid"
+    },
+    {
+      "index": "sorcerer",
+      "name": "Sorcerer",
+      "url": "/api/2024/classes/sorcerer"
+    },
+    {
+      "index": "wizard",
+      "name": "Wizard",
+      "url": "/api/2024/classes/wizard"
+    }
+  ],
+  "components": [
+    "P",
+    "M"
+  ],
+  "material": "kapka vody nebo kousek ledu",
+  "concentration": false,
+  "damage": "1d10 bodné + 2d6 chladné (při výbuchu)",
+  "description": [
+    "Vytvoříš střep ledu a mrštíš jím po jednom tvorovi v dosahu. Proveď hod na útok kouzlem na dálku proti cíli. Při zásahu cíl utrpí 1d10 bodného poškození. Ať zasáhneš, nebo ne, střep poté vybuchne.",
+    "Cíl a každý tvor do 5 stop od něj musí uspět v záchranném hodu na Obratnost, jinak utrpí 2d6 chladného poškození."
+  ],
+  "duration": "Okamžitá",
+  "level": 1,
+  "name": "Ledový nůž",
+  "range": "60 stop",
+  "ritual": false,
+  "school": {
+    "index": "conjuration",
+    "name": "Vyvolávání",
+    "url": "/api/2024/magic-schools/conjuration"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/ice-knife",
+  "dc": {
+    "dc_type": {
+      "index": "dex",
+      "name": "DEX",
+      "url": "/api/2024/ability-scores/dex"
+    },
+    "dc_success": "none"
+  },
+  "subclasses": [],
+  "roll": "Útočíš hodem 1d20 + Modifikátor sesílací vlastnosti + Bonus za zdatnost proti Třídě brnění cíle; při zásahu 1d10 bodného poškození, pak cíl i tvorové do 5 stop od něj hází záchranný hod na OBR proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost, jinak 2d6 chladného poškození"
+}

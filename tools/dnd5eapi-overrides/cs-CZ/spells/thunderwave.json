@@ -1,0 +1,59 @@
+{
+  "index": "thunderwave",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    },
+    {
+      "index": "druid",
+      "name": "Druid",
+      "url": "/api/2024/classes/druid"
+    },
+    {
+      "index": "sorcerer",
+      "name": "Sorcerer",
+      "url": "/api/2024/classes/sorcerer"
+    },
+    {
+      "index": "wizard",
+      "name": "Wizard",
+      "url": "/api/2024/classes/wizard"
+    }
+  ],
+  "components": [
+    "V",
+    "P"
+  ],
+  "concentration": false,
+  "damage": "2d8 hromové",
+  "description": [
+    "Uvolníš vlnu hromové energie. Každý tvor v krychli o hraně 15 stop vycházející z tebe si hodí záchranný hod na Odolnost. Při neúspěchu tvor utrpí 2d8 hromového poškození a je od tebe odstrčen o 10 stop. Při úspěšném záchranném hodu utrpí pouze poloviční poškození.",
+    "Navíc jsou nezajištěné předměty zcela v krychli odstrčeny o 10 stop od tebe a hromový rachot je slyšet do 300 stop.",
+    "*Použití vyššího kouzelného slotu.* Poškození se zvýší o 1d8 za každou úroveň kouzelného slotu nad 1."
+  ],
+  "duration": "Okamžitá",
+  "level": 1,
+  "name": "Hromová vlna",
+  "range": "Ty sám",
+  "ritual": false,
+  "school": {
+    "index": "evocation",
+    "name": "Zaklínání",
+    "url": "/api/2024/magic-schools/evocation"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/thunderwave",
+  "dc": {
+    "dc_type": {
+      "index": "con",
+      "name": "CON",
+      "url": "/api/2024/ability-scores/con"
+    },
+    "dc_success": "half"
+  },
+  "subclasses": [],
+  "roll": "Cíl hází záchranný hod na ODL proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost; při úspěchu utrpí poloviční poškození"
+}

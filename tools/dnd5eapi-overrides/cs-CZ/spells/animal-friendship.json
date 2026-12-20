@@ -1,0 +1,53 @@
+{
+  "index": "animal-friendship",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    },
+    {
+      "index": "druid",
+      "name": "Druid",
+      "url": "/api/2024/classes/druid"
+    },
+    {
+      "index": "ranger",
+      "name": "Ranger",
+      "url": "/api/2024/classes/ranger"
+    }
+  ],
+  "components": [
+    "V",
+    "P",
+    "M"
+  ],
+  "material": "kousek jídla",
+  "concentration": false,
+  "description": [
+    "Zaměř se na Zvíře, které vidíš v dosahu. Cíl musí uspět v záchranném hodu na Moudrost, jinak má po dobu trvání stav Okouzlení. Pokud ty nebo některý z tvých spojenců cíli způsobí poškození, kouzlo skončí."
+  ],
+  "duration": "24 hodin",
+  "level": 1,
+  "name": "Přátelství se zvířaty",
+  "range": "30 stop",
+  "ritual": false,
+  "school": {
+    "index": "enchantment",
+    "name": "Očarování",
+    "url": "/api/2024/magic-schools/enchantment"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/animal-friendship",
+  "dc": {
+    "dc_type": {
+      "index": "wis",
+      "name": "WIS",
+      "url": "/api/2024/ability-scores/wis"
+    },
+    "dc_success": "none"
+  },
+  "subclasses": [],
+  "roll": "Cíl hází záchranný hod na MUD proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost"
+}

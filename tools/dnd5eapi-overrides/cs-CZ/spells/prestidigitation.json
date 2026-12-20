@@ -1,0 +1,53 @@
+{
+  "index": "prestidigitation",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    },
+    {
+      "index": "sorcerer",
+      "name": "Sorcerer",
+      "url": "/api/2024/classes/sorcerer"
+    },
+    {
+      "index": "warlock",
+      "name": "Warlock",
+      "url": "/api/2024/classes/warlock"
+    },
+    {
+      "index": "wizard",
+      "name": "Wizard",
+      "url": "/api/2024/classes/wizard"
+    }
+  ],
+  "components": [
+    "V",
+    "P"
+  ],
+  "concentration": false,
+  "description": [
+    "V dosahu vytvoříš magický účinek. Vyber si jeden z následujících účinků. Pokud toto kouzlo sesíláš opakovaně, můžeš mít najednou aktivní až tři jeho neokamžité účinky.",
+    "**Smyslový účinek.** Okamžitě vytvoříš neškodný smyslový účinek, jako je sprška jisker, závan větru, tiché hudební tóny nebo podivný pach.",
+    "**Hra s ohněm.** Okamžitě zapálíš nebo zhasneš svíčku, pochodeň nebo malý táborák.",
+    "**Očistit či zašpinit.** Okamžitě očistíš nebo zašpiníš předmět o objemu nejvýše 1 krychlové stopy.",
+    "**Drobný vjem.** Na 1 hodinu ochladíš, ohřeješ nebo ochutíš až 1 krychlovou stopu neživého materiálu.",
+    "**Magická značka.** Na předmětu nebo povrchu necháš na 1 hodinu objevit barvu, drobnou značku nebo symbol.",
+    "**Drobný výtvor.** Vytvoříš nemagický cetkový předmět nebo iluzorní obraz, který se vejde do dlaně. Vydrží do konce tvého příštího tahu. Cetka nemůže způsobit poškození a nemá žádnou peněžní hodnotu."
+  ],
+  "duration": "Až 1 hodina",
+  "level": 0,
+  "name": "Prestidigitace",
+  "range": "10 stop",
+  "ritual": false,
+  "school": {
+    "index": "transmutation",
+    "name": "Transmutace",
+    "url": "/api/2024/magic-schools/transmutation"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/prestidigitation",
+  "subclasses": []
+}

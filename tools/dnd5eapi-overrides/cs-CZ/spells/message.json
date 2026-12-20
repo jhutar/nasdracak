@@ -1,0 +1,49 @@
+{
+  "index": "message",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    },
+    {
+      "index": "druid",
+      "name": "Druid",
+      "url": "/api/2024/classes/druid"
+    },
+    {
+      "index": "sorcerer",
+      "name": "Sorcerer",
+      "url": "/api/2024/classes/sorcerer"
+    },
+    {
+      "index": "wizard",
+      "name": "Wizard",
+      "url": "/api/2024/classes/wizard"
+    }
+  ],
+  "components": [
+    "P",
+    "M"
+  ],
+  "material": "krátký kousek měděného drátku",
+  "concentration": false,
+  "description": [
+    "Ukážeš na tvora v dosahu a zašeptáš vzkaz. Cíl (a pouze cíl) vzkaz uslyší a může šeptem odpovědět tak, že ho uslyšíš jen ty.",
+    "Kouzlo můžeš sesílat skrz pevné předměty, pokud cíl znáš a víš, že je za překážkou. Kouzlo zablokuje magické ticho, 1 stopa kamene, kovu nebo dřeva či tenký plech olova."
+  ],
+  "duration": "1 kolo",
+  "level": 0,
+  "name": "Vzkaz",
+  "range": "120 stop",
+  "ritual": false,
+  "school": {
+    "index": "transmutation",
+    "name": "Transmutace",
+    "url": "/api/2024/magic-schools/transmutation"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/message",
+  "subclasses": []
+}

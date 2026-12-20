@@ -1,0 +1,46 @@
+{
+  "index": "faerie-fire",
+  "casting_time": "1 akce",
+  "classes": [
+    {
+      "index": "bard",
+      "name": "Bard",
+      "url": "/api/2024/classes/bard"
+    },
+    {
+      "index": "druid",
+      "name": "Druid",
+      "url": "/api/2024/classes/druid"
+    }
+  ],
+  "components": [
+    "V"
+  ],
+  "concentration": true,
+  "description": [
+    "Předměty v krychli o hraně 20 stop v dosahu jsou ohraničené modrým, zeleným nebo fialovým světlem (dle tvé volby). Každý tvor v krychli je rovněž ohraničen, pokud neuspěje v záchranném hodu na Obratnost. Po dobu trvání předměty a postižení tvorové vrhají Slabé světlo v okruhu 10 stop a nemohou mít stav Neviditelný.",
+    "Hody na útok proti postiženému tvorovi nebo předmětu mají Výhodu, pokud útočník cíl vidí."
+  ],
+  "duration": "až 1 minutu",
+  "level": 1,
+  "name": "Vílí oheň",
+  "range": "60 stop",
+  "ritual": false,
+  "school": {
+    "index": "evocation",
+    "name": "Zaklínání",
+    "url": "/api/2024/magic-schools/evocation"
+  },
+  "updated_at": "2026-11-28T21:37:40.934Z",
+  "url": "/api/2024/spells/faerie-fire",
+  "dc": {
+    "dc_type": {
+      "index": "dex",
+      "name": "DEX",
+      "url": "/api/2024/ability-scores/dex"
+    },
+    "dc_success": "none"
+  },
+  "subclasses": [],
+  "roll": "Cíl hází záchranný hod na OBR proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost"
+}
