@@ -15,7 +15,8 @@ make clean
 ```
 
 Requires pandoc + a TeX Live with the dnd package clone (`setup.sh`), the
-same toolchain the adventures use. **No TeX on the box?** Validate instead:
+same toolchain the adventures use. **No TeX on the box?** Do not run `make`
+(any target fails without TeX); validate instead:
 `pandoc card.md --template tools/dnd-templating/template/card.latex
 --lua-filter tools/dnd-templating/filters/boxes.lua --lua-filter
 tools/dnd-templating/filters/cards.lua -o /tmp/out.tex` and grep the

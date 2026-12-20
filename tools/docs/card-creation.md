@@ -104,7 +104,10 @@ pandoc cards/cs-monster-adult-black-dragon.md \
 grep -E 'DndCard|DndHowToRoll|DndMonster' /tmp/x.tex
 ```
 
-Build: `make -C cards cz` (all `-cs-*` files).
+Build: `make -C cards cz` (all `-cs-*` files). **Do not attempt this if TeX is
+not installed** (`pdflatex`/`xelatex`/`lualatex` missing) — the build fails
+mid-pipeline; the pandoc validation above is the pass/fail gate on such a
+box.
 
 ### 4. Illustration prompt (Qwen-Image)
 
@@ -202,7 +205,7 @@ animals, watermark, text, distorted anatomy, blurry spell effect`.
 - [ ] `description` added: appearance only, **no monster name**, no stats
 - [ ] Description reads as prose a player can picture (web-research used if unsure)
 - [ ] Card rendered to `cards/cs-monster-<index>.md`, frontmatter kept, `::: dndmonster :::` intact
-- [ ] `make -C cards cz` builds it (or pandoc + Lua-filter validation passes)
+- [ ] `make -C cards cz` builds it (or pandoc + Lua-filter validation passes; skip `make` entirely if TeX is not installed)
 - [ ] Qwen prompt: style first, <200 words, no negation, no name/stats, 3:4, negative prompt set
 - [ ] Spell prompt: scene invented (caster + target + place), effect visualised with a path, one effect only
 - [ ] Negative prompt: official Chinese block + `extra people, extra animals, watermark, text, distorted anatomy` (+ `blurry spell effect` for spells)
