@@ -35,6 +35,9 @@ python3 ../tools/dnd5eapi.py equipment/shortsword  --lang cs-CZ --output card
 
 File naming = `<kind>-<lang>-<index>.md` (`lang` from the tool's `--lang`,
 `en` / `cs-CZ`): `spell-en-vicious-mockery.md`, `weapon-cs-short-sword.md`.
+(The cards/ directory itself uses the lang-first spelling
+`<lang>-<kind>-<index>.md`: `cs-spells-shield.md`, `en-spells-vicious-
+mockery.md` — both are recognized.)
 Translations live in the override DB
 `tools/dnd5eapi-overrides/<lang>/<collection>/<index>.json` — seed with
 `--dump-override`, edit, re-render (no network). `--output card` adds the
@@ -48,8 +51,10 @@ frontmatter (`title`, `lang: english|czech`) that makes a file a card.
   silently disappears. The tool emits this correctly; keep it when
   hand-editing.
 - **Card chrome language comes from the FILENAME**, not the frontmatter:
-  `*-cz.md` or `*-cs-*.md` → Czech labels (`Jak házet:`, `Poškození:`),
-  everything else English. The frontmatter `lang:` only drives babel
+  `*-cz.md`, `*-cs-*.md`, or a `cs-`/`cz-` filename prefix
+  (`cs-spells-*.md` — the naming used in this directory) → Czech labels
+  (`Jak házet:`, `Poškození:`), everything else English. The frontmatter
+  `lang:` only drives babel
   hyphenation (pandoc runs `Div` callbacks before `Meta`).
 - **`damage` renders BELOW the body.** `cards.lua` emits metadata → rule →
   body → damage line → how-to-roll box. Key order in the `.md` does not

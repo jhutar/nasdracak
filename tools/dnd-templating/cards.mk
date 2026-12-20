@@ -29,8 +29,10 @@ ALLMD = $(filter-out README.md,$(wildcard *.md))
 all: $(patsubst %.md,output/%.pdf,$(ALLMD))
 
 # Czech alias: build only the *-cz.md variants (adventure.mk convention)
-# Czech variants: old `*-cz.md` naming or the tool's `*-cs-<index>.md`.
-CZMD = $(shell printf '%s\n' $(ALLMD) | grep -E -- '-cs-.*\.md|-cz\.md')
+# Czech variants: old `*-cz.md` suffix, the tool's `*-cs-<index>.md`, or
+# the prefix convention used in this repo's cards/ (`cs-*.md` / `cz-*.md`,
+# e.g. cs-spells-vicious-mockery.md).
+CZMD = $(shell printf '%s\n' $(ALLMD) | grep -E -- '(-cs-|^cs-).*\.md|(-cz\.md|^cz-.*\.md)')
 ifneq ($(strip $(CZMD)),)
 cz: $(CZMD:%.md=output/%.pdf)
 endif

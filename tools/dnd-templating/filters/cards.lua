@@ -119,7 +119,7 @@ local STRINGS = {
   },
   czech = {
     meta = {
-      casting_time = 'Sesílací čas',
+      casting_time = 'Čas seslání',
       range = 'Dosah',
       components = 'Komponenty',
       duration = 'Trvání',
@@ -132,19 +132,26 @@ local STRINGS = {
     cantrip = 'Kantrip',
     level = 'Úroveň ',
     tags = { concentration = 'Soustředění', ritual = 'Rituál' },
-    damage = 'Poškození:',
+    damage = 'Zranění:',
     how_to_roll = 'Jak házet:',
   },
 }
--- Document language for the card chrome. Both filenaming conventions are
--- recognized: old `*-cz.md` and the tool's `*-cs-<index>.md`
--- (e.g. weapon-cs-short-sword.md). (Pandoc runs Div callbacks before Meta,
+-- Document language for the card chrome. Three filenaming conventions are
+-- recognized: old `*-cz.md`, the tool's `*-cs-<index>.md` (kind first,
+-- e.g. weapon-cs-short-sword.md), and the prefix convention used in this
+-- repo's cards/ (lang first, e.g. cs-spells-shield.md, cs-monster-grick.md).
+-- The basename is matched, so a `cs-`/`cz-` inside a parent directory path
+-- cannot cause a false positive. (Pandoc runs Div callbacks before Meta,
 -- so the frontmatter `lang:` is not yet available inside this filter; the
 -- template still reads it for babel/hyphenation.)
 local function detect_lang()
   local files = PANDOC_STATE and PANDOC_STATE.input_files or {}
   local name = files[1] and tostring(files[1]) or ''
-  if name:match('%-cz%.md$') or name:match('%-cs[%-.]') then return 'czech' end
+  local base = name:match('[^/]+$') or name
+  if base:match('^cs[%-.]') or base:match('^cz[%-.]') or
+     base:match('%-cs[%-.]') or base:match('%-cz%.md$') then
+    return 'czech'
+  end
   return 'english'
 end
 local S = STRINGS[detect_lang()]
