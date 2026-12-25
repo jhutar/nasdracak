@@ -1,0 +1,5 @@
+# Third-party booklet tool (has its own git repo, contains compiled binary)
+a6-booklet-on-a4/
+
+# Fonts (TTF binaries)
+fonts/
