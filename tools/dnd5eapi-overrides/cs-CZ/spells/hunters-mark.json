@@ -1,0 +1,40 @@
+{
+  "index": "hunters-mark",
+  "casting_time": "Bonusová akce",
+  "classes": [
+    {
+      "index": "ranger",
+      "name": "Ranger",
+      "url": "/api/2024/classes/ranger"
+    }
+  ],
+  "components": [
+    "V"
+  ],
+  "concentration": true,
+  "damage": {
+    "damage_type": {
+      "index": "force",
+      "name": "Síla",
+      "url": "/api/2024/damage-types/force"
+    },
+    "damage_at_slot_level": {
+      "1": "1d6"
+    }
+  },
+  "description": "Slovem a gestem vytvoříš jemnou stříbrnou runu, která přeletí vzduchem a usedne na jednoho tvora, kterého vidíš v dosahu – od této chvíle je tvou kořistí. K oběti tě nyní poutá tenké zářící vlákno, jež se ti v mysli lehce zachvěje, kdykoli se pohne. Dokud kouzlo trvá, pokaždé, když cíl zasáhneš hodem na útok, tvá zbraň i tvá magie se zanoří hlouběji a způsobí mu navíc 1d6 silového poškození. Tvůj smysl se kolem označení zbystří: máš Výhodu k jakémukoli hodu na Moudrost (Vnímání nebo Přežití), který provedeš, abys svou kořist našel.\n   Pokud cíl klesne na 0 životů dříve, než kouzlo skončí, můžeš Bonusovou akcí označení strhnout a přenést na nového tvora, kterého vidíš v dosahu – tvůj lov pokračuje bez přerušení.",
+  "duration": "Až 1 hodina",
+  "higher_level": "Tvé Soustředění může trvat déle s pozicí kouzla 3.–4. úrovně (až 8 hodin) nebo 5. a vyšší (až 24 hodin).",
+  "level": 1,
+  "name": "Hraničářova známka",
+  "range": "90 stop",
+  "ritual": false,
+  "school": {
+    "index": "divination",
+    "name": "Věštění",
+    "url": "/api/2024/magic-schools/divination"
+  },
+  "updated_at": "2026-09-12T22:42:40.697Z",
+  "url": "/api/2024/spells/hunters-mark",
+  "subclasses": []
+}
