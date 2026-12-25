@@ -101,6 +101,58 @@ engaging composition. Ultra HD, 4K, cinematic composition.
 
 Negative prompt: official Chinese block + `extra people, extra animals, watermark, text, distorted anatomy, blurry spell effect`.
 
+## Variant — black-and-white line art (laser printing)
+
+For cards printed on black-and-white laser printers: tonal, painterly images
+come out as gray mush or solid black blobs. Line art prints clean.
+
+**Style wording** (positive phrasing, style first):
+
+```text
+Simple black line art, clean thin contour outlines on a plain white background,
+like a coloring-book page. Mostly open white space, sparse linework.
+Depth shown by overlapping outlines and varied line weight only.
+```
+
+**Skip the LIGHTING and STYLE TEXTURE sections.** Words like *light, shadow,
+glow, tonal shading, cross-hatching, stippling, painterly texture, dramatic
+lighting* pull the model into dark filled areas. In line art, "light" is just
+ink on paper versus bare paper — say nothing about it.
+
+**Structure adjustments:**
+
+```
+1. STYLE      – "Simple black line art, clean contour outlines on a plain white background."
+2. SCENE      – location + objects only; no time-of-day or weather lighting
+3. SUBJECT(S) – who/what, viewpoint, clothing, pose — described as contours
+4. ACTION     – the ONE effect drawn as lines: an arc, a spiral, runes, radiating strokes, with its path from X to Y
+5. DETAILS    – props/background, positioned explicitly, kept minimal
+6. QUALITY    – "Sparse linework, open white space, clear readable shapes."
+               + ", Ultra HD, 4K, clean uncluttered composition."
+```
+
+**Negative prompt addition** (append to the standard block):
+
+```
+shading, cross-hatching, stippling, solid black areas, gray tones, shadows, painterly texture
+```
+
+### Worked example — "Vicious Mockery", line-art variant
+
+```text
+Simple black line art, clean thin contour outlines on a plain white background, like a coloring-book page.
+A narrow town alley drawn with sparse linework: in the foreground, seen from behind, a human woman bard in
+richly decorated clothing plays a small ornate harp, elegant posture and slightly raised head as she casts
+a spell — a wavy ray drawn as two curved parallel lines arcs from the harp toward the head of a gnomish
+robber. The robber, the only other figure in the alley, stands backed against a stack of crates, cowering,
+one hand holding up a dagger, a scarf wrapped over his hair, face wide-eyed with fear. Wooden barrels and
+crates line the alley walls on either side, drawn as simple outlines. In the upper left background,
+a cat sits on a crate watching the spell, its ears perked. Sparse linework, open white space, clear
+readable shapes. Ultra HD, 4K, clean uncluttered composition.
+```
+
+Negative prompt: official Chinese block + `extra people, extra animals, watermark, text, distorted anatomy, blurry spell effect` + the line-art addition above.
+
 ## Pre-submit checklist
 
 - [ ] Style stated first, concrete and niche (not just "D&D style")
@@ -113,3 +165,4 @@ Negative prompt: official Chinese block + `extra people, extra animals, watermar
 - [ ] Quality suffix appended
 - [ ] Negative prompt in place
 - [ ] Aspect ratio chosen for the output format (3:4 for cards)
+- [ ] Line-art variant only: outlines-only wording, no lighting/texture/shading vocabulary
