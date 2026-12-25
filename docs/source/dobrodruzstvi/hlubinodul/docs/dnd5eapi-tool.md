@@ -13,19 +13,27 @@ can be **translated by hand** via an override file.
 
 - stdlib only (`argparse`, `urllib.request`, `json`, `pathlib`) — no deps.
 - One resource per run.
+- `search` finds index stubs by name substring, so any resource is reachable
+  without knowing its index upfront.
 - Output the box to **stdout** (paste into `.md`). `--output dndmd` is the
   format selector; `card` wraps it in frontmatter for a standalone card file.
 - PHB-2024 formatting, not the first-draft style in `adventure.md`.
 
 ## CLI
 
+Two subcommands: `get` (fetch + render one resource) and `search` (find index
+stubs by name). The subcommand is **required** — the old bare-target form is
+gone.
+
+### get
+
 Path-style target, split on the first `/` → `collection` + `index`:
 
 ```
-dnd5eapi.py monsters/giant-badger            [--dump-override] [--output dndmd|card] [--lang cs-CZ]
-dnd5eapi.py magic-items/vorpal-sword         [--dump-override] [--output dndmd|card] [--lang cs-CZ]
-dnd5eapi.py equipment/shortsword            [--dump-override] [--output dndmd|card] [--lang cs-CZ]
-dnd5eapi.py spells/vicious-mockery          [--dump-override] [--output dndmd|card] [--lang cs-CZ]
+dnd5eapi.py get monsters/giant-badger            [--dump-override] [--output dndmd|card] [--lang cs-CZ]
+dnd5eapi.py get magic-items/vorpal-sword         [--dump-override] [--output dndmd|card] [--lang cs-CZ]
+dnd5eapi.py get equipment/shortsword             [--dump-override] [--output dndmd|card] [--lang cs-CZ]
+dnd5eapi.py get spells/vicious-mockery           [--dump-override] [--output dndmd|card] [--lang cs-CZ]
 ```
 
 - `collection` aligns with the API resource group (`monsters`, `magic-items`,
@@ -41,10 +49,31 @@ dnd5eapi.py spells/vicious-mockery          [--dump-override] [--output dndmd|ca
   mapped `cs*→czech`/`en*→english`) — a standalone card file, e.g.
   `cards/weapon-en-short-sword.md`.
 
+### search
+
+```
+dnd5eapi.py search hunter
+```
+
+Fetches the index of all four collections (`monsters`, `magic-items`,
+`equipment`, `spells` — registry order) and prints one `collection/index` line
+per resource whose **name** contains the query as a case-insensitive substring.
+The bare target is copy-pasteable straight into `get`. No matches → silent,
+exit 0.
+
+```
+$ dnd5eapi.py search hunter
+monsters/hunter-shark
+spells/hunters-mark
+```
+
 ## API (2024)
 
 - Base URL `https://www.dnd5eapi.co/api/2024/` (version fixed constant `2024`).
 - `GET {base}{collection}/{index}?lang={lang}`, `Accept: application/json`.
+- `GET {base}{collection}` returns the full index
+  `{count, results: [{index, name, url}, …]}` — what `search` filters locally
+  (the API's own `?name=` filter is undocumented for these endpoints).
 - Open API, no auth. `orc` 404s in 2024 (different roster); real indices are
   e.g. `giant-badger`, `adult-black-dragon`.
 
@@ -75,11 +104,11 @@ Read/write rules:
 Make a translated card (e.g. a Czech spell):
 
 ```sh
-python3 tools/dnd5eapi.py spells/vicious-mockery --lang cs-CZ --dump-override
+python3 tools/dnd5eapi.py get spells/vicious-mockery --lang cs-CZ --dump-override
 # edit tools/dnd5eapi-overrides/cs-CZ/spells/vicious-mockery.json:
 #   translate name, casting_time ("1 akce"), damage ("1d4 psychické"),
 #   roll, school, description[] (each element = one body paragraph)
-python3 tools/dnd5eapi.py spells/vicious-mockery --lang cs-CZ --output card \
+python3 tools/dnd5eapi.py get spells/vicious-mockery --lang cs-CZ --output card \
   > cards/spell-cs-vicious-mockery.md
 ```
 
@@ -178,7 +207,7 @@ Nested `actions[].actions` / `attacks` / `action_options` are data-only refs —
 
 ## Samples (expected output)
 
-`dnd5eapi.py monsters/giant-badger`
+`dnd5eapi.py get monsters/giant-badger`
 
 ```
 ::: dndmonster
@@ -207,7 +236,7 @@ challenge: 1/4
 :::
 ```
 
-`dnd5eapi.py magic-items/vorpal-sword`
+`dnd5eapi.py get magic-items/vorpal-sword`
 
 ```
 ::: dnditem
@@ -245,7 +274,7 @@ To add one, `--dump-override` once, then fill `description` (list of strings,
 the override — every later run renders them after the `---` separator. `craft`, `utilize` exist in the API but have no card key → not
 emitted.
 
-`dnd5eapi.py equipment/shortsword`
+`dnd5eapi.py get equipment/shortsword`
 
 ```
 ::: dndweapon
@@ -284,7 +313,7 @@ Key mapping from the 2024 JSON + override notes:
 | `roll` | string override verbatim, else generated from `dc` |
 | `description` | body after `---`; list = one paragraph per element, single string = one paragraph |
 
-`dnd5eapi.py spells/vicious-mockery`
+`dnd5eapi.py get spells/vicious-mockery`
 
 ```
 ::: dndspell
@@ -332,7 +361,7 @@ pre-2024-style cards).
 
 ## Not doing (yet)
 
-- No GraphQL, no batch/multi-index, no name→index resolution, no `--version`
+- No GraphQL, no batch/multi-index, no `--version`
   flag (2024 hardcoded), no other collections beyond `monsters` +
   `magic-items` + `equipment` + `spells`.
 - Output to stdout only (no `--file`).

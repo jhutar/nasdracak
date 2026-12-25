@@ -31,7 +31,7 @@ cast-scene + visualised effect (spells).
 ### 1. Dump the override
 
 ```sh
-python3 tools/dnd5eapi.py monsters/adult-black-dragon --dump-override --lang cs-CZ
+python3 tools/dnd5eapi.py get monsters/adult-black-dragon --dump-override --lang cs-CZ
 ```
 
 Writes the raw API JSON to
@@ -80,7 +80,7 @@ Example (`monsters/giant-badger`):
 ### 3. Render the card
 
 ```sh
-python3 tools/dnd5eapi.py monsters/adult-black-dragon --lang cs-CZ --output card \
+python3 tools/dnd5eapi.py get monsters/adult-black-dragon --lang cs-CZ --output card \
   > cards/cs-monster-adult-black-dragon.md
 ```
 

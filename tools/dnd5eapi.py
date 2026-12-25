@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Fetch one D&D 5e (2024) resource from dnd5eapi.co and emit a dndmd box.
+"""D&D 5e (2024) resources from dnd5eapi.co → dndmd boxes, plus name search.
 
-Collections: monsters → dndmonster, magic-items → dnditem,
-equipment → dndweapon, spells → dndspell (cards pipeline).
+Subcommands: `get` fetches one resource and renders it (monsters →
+dndmonster, magic-items → dnditem, equipment → dndweapon, spells →
+dndspell); `search` full-text-searches all collection names and prints
+copy-pasteable `collection/index` targets.
 
 Spec: docs/source/dobrodruzstvi/hlubinodul/docs/dnd5eapi-tool.md
 Stdlib only. One resource per run, output to stdout.
@@ -39,9 +41,8 @@ MONSTER_SECTIONS = [
 ]
 
 
-def fetch(collection, index, lang):
-    """GET one API resource; return the parsed JSON object. Exit 1 on error."""
-    url = f"{API_BASE}{collection}/{index}?lang={lang}"
+def get_json(url):
+    """GET url, return parsed JSON; exit 1 on HTTP/network error."""
     req = request.Request(url, headers={"Accept": "application/json"})
     try:
         with request.urlopen(req) as resp:
@@ -49,6 +50,26 @@ def fetch(collection, index, lang):
     except (error.HTTPError, error.URLError) as exc:
         print(f"error: fetch failed for {url}: {exc}", file=sys.stderr)
         sys.exit(1)
+
+
+def fetch(collection, index, lang):
+    """GET one API resource; return the parsed JSON object."""
+    return get_json(f"{API_BASE}{collection}/{index}?lang={lang}")
+
+
+def fetch_index(collection):
+    """GET a collection index: {count, results: [{index, name, url}, ...]}."""
+    return get_json(f"{API_BASE}{collection}")
+
+
+def run_search(query):
+    """Print `collection/index` for every name containing query (case-insensitive
+    substring) across all collections; silent, exit 0 on no matches."""
+    needle = query.lower()
+    for collection in RENDERERS:
+        for entry in fetch_index(collection).get("results") or []:
+            if needle in entry["name"].lower():
+                print(f"{collection}/{entry['index']}")
 
 
 def override_path(lang, collection, index):
@@ -394,26 +415,38 @@ def frontmatter(resource, lang):
 
 
 def main(argv=None):
-    """Parse CLI, load override (or fetch), render to stdout."""
+    """Parse CLI and dispatch to the get/search subcommand."""
     parser = argparse.ArgumentParser(
         description="Fetch one D&D 5e (2024) resource and emit a dndmd box.")
-    parser.add_argument("target", help="collection/index, e.g. monsters/giant-badger")
-    parser.add_argument("--dump-override", action="store_true",
-                        help="fetch from API and write raw JSON to the override path")
-    parser.add_argument("--output", choices=["dndmd", "card"], default="dndmd",
-                        help="output format (default: dndmd); card = dndmd box "
-                             "wrapped in YAML frontmatter for a standalone card file")
-    parser.add_argument("--lang", default="cs-CZ",
-                        help="API lang param / override subdir (default: cs-CZ)")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    get_parser = sub.add_parser("get", help="fetch one resource and render it")
+    get_parser.add_argument("target", help="collection/index, e.g. monsters/giant-badger")
+    get_parser.add_argument("--dump-override", action="store_true",
+                            help="fetch from API and write raw JSON to the override path")
+    get_parser.add_argument("--output", choices=["dndmd", "card"], default="dndmd",
+                            help="output format (default: dndmd); card = dndmd box "
+                                 "wrapped in YAML frontmatter for a standalone card file")
+    get_parser.add_argument("--lang", default="cs-CZ",
+                            help="API lang param / override subdir (default: cs-CZ)")
+
+    search_parser = sub.add_parser(
+        "search", help="full-text search resource names; prints collection/index targets")
+    search_parser.add_argument("query", help="case-insensitive substring matched against names")
+
     args = parser.parse_args(argv)
+
+    if args.command == "search":
+        run_search(args.query)
+        return
 
     try:
         collection, index = args.target.split("/", 1)
     except ValueError:
-        parser.error("target must be collection/index")
+        get_parser.error("target must be collection/index")
     renderer = RENDERERS.get(collection)
     if renderer is None:
-        parser.error(f"unknown collection: {collection}")
+        get_parser.error(f"unknown collection: {collection}")
 
     # Also accept cs-CZ shortcuts
     if args.lang == "cs" or args.lang == "cz":
