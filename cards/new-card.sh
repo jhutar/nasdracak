@@ -12,13 +12,14 @@
 #      description in both override files, and write 3 simple line-art
 #      image prompts (one per line) to cards/images/en-<collection>-<index>.prompt.txt.
 #      Skipped if the prompt file exists.
-#   3. Renders cards/en-<collection>-<index>.md from the EN override.
-#      Skipped if the card MD exists.
+#   3. Renders cards/en-<collection>-<index>.md and
+#      cards/cs-<collection>-<index>.md from the overrides.
+#      Skipped if the respective card MD exists.
 #   4. Generates missing images via ~/Checkouts/qwen-image/create_image.sh,
 #      one sequential call per prompt line ->
 #      cards/images/en-<collection>-<index>-N.png. Each image is skipped
 #      if the PNG already exists.
-#   5. Commits card + both override JSONs + prompt file (images stay uncommitted).
+#   5. Commits cards + both override JSONs + prompt file (images stay uncommitted).
 #   6. Rebuilds all card PDFs via make -C cards/.
 set -euo pipefail
 
@@ -40,7 +41,8 @@ DND_API="python3 $REPO_ROOT/tools/dnd5eapi.py"
 PI_RUN="$HOME/Checkouts/agent-in-container/run-pi-private.sh"
 IMG_GEN="$HOME/Checkouts/qwen-image/create_image.sh"
 
-CARD="cards/en-$COLLECTION-$INDEX.md"
+EN_CARD="cards/en-$COLLECTION-$INDEX.md"
+CS_CARD="cards/cs-$COLLECTION-$INDEX.md"
 PROMPT_FILE="cards/images/en-$COLLECTION-$INDEX.prompt.txt"
 EN_JSON="tools/dnd5eapi-overrides/en/$TARGET.json"
 CS_JSON="tools/dnd5eapi-overrides/cs-CZ/$TARGET.json"
@@ -93,11 +95,17 @@ EOF
   fi
 fi
 
-# 3. Render the card MD from the EN override (carries the final description).
-if [ -f "$CARD" ]; then
-  echo "skip: $CARD already exists"
+# 3. Render the card MDs from the overrides (carry the final description).
+if [ -f "$EN_CARD" ]; then
+  echo "skip: $EN_CARD already exists"
 else
-  $DND_API get "$TARGET" --lang en --output card > "$CARD"
+  $DND_API get "$TARGET" --lang en --output card > "$EN_CARD"
+fi
+
+if [ -f "$CS_CARD" ]; then
+  echo "skip: $CS_CARD already exists"
+else
+  $DND_API get "$TARGET" --lang cs --output card > "$CS_CARD"
 fi
 
 # 4. Images: one sequential create_image.sh call per prompt line.
@@ -117,12 +125,12 @@ while IFS= read -r line || [ -n "$line" ]; do
   fi
 done < "$PROMPT_FILE"
 
-# 5. Commit card + overrides + prompt file; images stay out of git.
-git add "$CARD" "$EN_JSON" "$CS_JSON" "$PROMPT_FILE"
+# 5. Commit cards + overrides + prompt file; images stay out of git.
+git add "$EN_CARD" "$CS_CARD" "$EN_JSON" "$CS_JSON" "$PROMPT_FILE"
 if git diff --cached --quiet; then
   echo "skip: nothing to commit"
 else
-  git commit -m "feat(cards): add en card, EN/CS overrides and image prompts for $TARGET"
+  git commit -m "feat(cards): add EN/CS cards, overrides and image prompts for $TARGET"
 fi
 
 # 6. Rebuild the card PDFs.

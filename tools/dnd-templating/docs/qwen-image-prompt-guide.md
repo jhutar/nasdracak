@@ -16,118 +16,106 @@ Best practices distilled from official sources:
    comma-separated tag lists.
 2. **Style first.** Open the prompt with the art style, then describe the scene:
    `Classical Dungeons & Dragons fantasy illustration, oil-painted storybook style, ...`
-3. **Describe the visual, not the game mechanic.** "Vicious Mockery" means nothing to the model.
-   Translate the target into concrete visuals: a spell into its effect (glowing ray, runes, aura,
-   gesture), a weapon into its material, craftsmanship and signature effect, a monster into its
-   anatomy, posture and habitat.
+   (or for line art: `Black-and-white hand-drawn ink illustration, bold pure black ink lines, ...`).
+3. **Describe concrete visuals, not game mechanics or video-game HUD symbols.**
+   - *Direct projectiles / blasts* (Fire Bolt, Magic Missile): depict the visible projectile or arc of energy traveling from caster to target.
+   - *Martial / Tracking / Focus spells* (Hunter's Mark, Hex, Bless): depict **martial readiness and confrontation tension** (e.g. hunter crouching with recurve bow fully drawn, aiming intently down the shaft at the quarry). **DO NOT** invent floating video-game runes, glowing crosshairs, or artificial connecting lines unless specifically requested.
+   - *Physical manifestations* (Ensnaring Strike, Web): depict tangible physical elements (thorny vines coiling, sticky webbing).
+   - *Wards / Defenses* (Shield, Blade Ward): depict a shimmering protective barrier or a defensive weapon stance.
 4. **No negation words.** Official rewriter rule: never say "no X", "without X", "not". Phrase
    positively. "The gnome is the only other person in the alley" not "the robber is alone".
 5. **Keep it under 200 words.** The official prompt enhancer caps rewrites at ~200 words; staying
    under keeps the model focused.
-6. **Explicit spatial relationships.** Say where each subject is (foreground/background,
-   left/right, upper corner) so characters don't merge or get dropped. State counts explicitly —
-   "exactly one rabbit" — otherwise small background creatures get duplicated.
-7. **Two-source lighting logic.** Name the key light (e.g. warm dusk) and any secondary magical
-   light (spell glow), and say what each one falls on.
-8. **When a face is not visible, say what carries the emotion.** Posture, hair, gestures, raised
-   head — spell them out.
-9. **Always add a background hook (the side quest).** Besides the main quest — illustrating the
-   spell, weapon or monster — every illustration carries a small second-layer story tucked into
-   the background: one minor figure or creature doing its own quiet thing. See the
-   "Background hook" section below.
-10. **Append the quality suffix:** `, Ultra HD, 4K, cinematic composition.`
-11. **Use the negative prompt** (below) and check the aspect ratio.
+6. **Explicit spatial relationships and mutual line-of-sight.**
+   - State where each subject is (foreground/background, left/right).
+   - **Link characters through mutual gaze or action:** *"The ranger aims directly at the fleeing goblin; the goblin glances back in terror with eyes locked on the archer."* Do NOT use disconnected coordinate tags like "facing viewer's right" when characters are meant to be fighting or pursuing each other.
+   - **Respect front-vs-back geometry:** If a target is fleeing away from the camera, their back and shoulders are visible; do NOT ask for chest details or front-facing features unless they are depicted in profile or running diagonally.
+7. **Two-source lighting logic (Color illustrations).** Name the key light (e.g. warm dusk) and any
+   secondary magical light (spell glow), and say what each one falls on. (Omit in pure B&W line art).
+8. **Unambiguous weapon and hand poses.**
+   - Always specify a clear, decisive state for hands and weapons: *aiming a drawn bow, gripping a hilt, fingers splayed forward*.
+   - Never use ambiguous transitional states like "half-drawn from belt" or "holding bow against the ground" (these confuse the model into generating floating weapons or empty hands).
+   - Never use "raised index finger" for combat or spellcasting; diffusion models interpret pointing index fingers as a person explaining, lecturing, or scolding.
+9. **Side quest hook: OPTIONAL, and NEVER in combat scenes.**
+   - A background hook (one minor figure/creature in the background) can add flavor to wide, peaceful narrative scenes (e.g. a maid at a window in a town alley).
+   - **For combat, spell cards, and weapon duels, OMIT the side quest entirely.** Extra animals or bystanders (rabbits, goats, spiders, marmots) distract the model, cause attribute bleeding (e.g. monsters holding daggers), and break the dramatic tension.
+10. **Concrete style descriptors, NO AI buzzwords.**
+    - Official Qwen-Image 2.1 documentation explicitly advises against buzzwords like `Ultra HD, 4K, cinematic composition, masterpiece`.
+    - End with concrete craftsmanship words: `, crisp black outlines, cross-hatched shadows, high contrast, dynamic composition.`
+11. **Use the complete negative prompt** (below) and check the aspect ratio (3:4 for portrait cards).
 
 ## Prompt structure (order matters)
 
 ```
 1. STYLE      – "Classical D&D fantasy illustration, oil-painted storybook style, ..."
-2. SCENE      – location, time of day, atmosphere, key light
-3. SUBJECT(S) – who/what, from where (viewpoint), physique, clothing, pose, expression
-4. ACTION     – what is happening, the ONE focal effect and its path (from X to Y)
-5. DETAILS    – props, background elements (positioned explicitly)
-6. SIDE QUEST – the background hook: one minor figure/creature mid-action, small, at the frame's edge
-7. LIGHTING   – secondary light sources, what they illuminate, color contrast
-8. QUALITY    – "Rich painterly texture, dramatic depth, engaging composition."
-               + magic suffix ", Ultra HD, 4K, cinematic composition."
+                (or line art: "Black-and-white hand-drawn ink illustration, bold pure black ink lines, ...")
+2. SCENE      – location, time of day/atmosphere (omit weather/light in B&W line art)
+3. SUBJECT(S) – who/what, from where (viewpoint), physique, clothing, unambiguous weapon/pose
+4. ACTION     – what is happening, mutual combat engagement, or focal spell effect (NO floating runes/dashed lines)
+5. DETAILS    – environment props and terrain, positioned explicitly
+6. SIDE QUEST – (OPTIONAL: calm narrative scenes only; NEVER in combat or spell cards)
+7. LIGHTING   – (Color only) secondary light sources, what they illuminate, color contrast
+8. QUALITY    – concrete craftsmanship and composition: "Crisp black linework, cross-hatched shadows, dynamic composition."
 ```
 
 ## Mapping the template to spell / weapon / monster
 
 The main quest changes with the target; everything else stays the same.
 
-- **Spell** — the subject is the caster (who, where, pose, gesture); the action is the ONE effect
-  with a clear path from source to target (ray arcing, rune burst, aura radiating). The spell's
-  victim is a secondary character. Pick the depicted moment that follows from how the spell is
-  actually used, so the scene survives a second look: a mark cast to track a quarry lands on prey
-  already fleeing (the hunter needs to track it), a fear effect drives a crowd before the caster,
-  a fireball meets a charging line.
+- **Spell** — the subject is the caster (who, where, pose, weapon/gesture); the action is the focal
+  interaction.
+  - *Projectiles/Blasts (Fire Bolt, Magic Missile):* trace the visible path from hands/staff to target.
+  - *Martial/Tracking/Focus Spells (Hunter's Mark, Hex):* depict the hunter in an active combat stance
+    (aiming a drawn bow, sighting down a crossbow, twin blades drawn) focused intensely on the fleeing or
+    confronted quarry. **Never draw artificial dashed lines, dotted connection paths, or video-game HUD
+    runes.** The spell is expressed through combat tension, aim, and the quarry's fear.
+  - *Auras/Shields:* a tangible protective shimmer or defensive guard around the caster.
+  - *Victim/Quarry:* secondary character reacting naturally. Maintain geometric plausibility (if fleeing
+    away from camera, show back/shoulders, never front/chest).
 - **Weapon** — the subject is the weapon itself: get the camera on it (held aloft, planted in the
-  ground, half-drawn from its scabbard) and describe material, craftsmanship, size, wear. The
+  ground, sheathed at hip) and describe material, craftsmanship, size, wear. The
   action is what declares its character: a magical weapon gets a signature effect (flame weeping
-  along the blade, runes igniting, frost crawling down the haft), a mundane one gets a story hint
-  (resting on a fallen foe, propped against an altar). The wielder is scenery, not the focus.
+  along the blade, frost crawling down the haft), a mundane one gets a story hint
+  (resting on a fallen foe, propped against an anvil). The wielder is scenery, not the focus.
 - **Monster** — the subject is the creature: full body visible, anatomy, scale, texture,
   distinctive features (horns, spines, tail, plating). The action is a signature display or threat
   (roaring, crouching to spring, circling prey). Put it in its habitat and anchor its size with a
   familiar reference point (dwarfed trees, a tiny climber, a trampled wagon).
 
-## Background hook — the side quest
+## Background hook — the side quest (OPTIONAL)
 
-Every illustration tells two stories. The main quest is the commissioned subject — the spell,
-weapon or monster. The side quest is a second, smaller story happening at the edge of the frame:
-the merchant fleeing from his wagon full of goods while the wizard duels the goblin horde, the
-maid in an upstairs window taking in laundry while the bard humiliates a robber in the alley below.
+Every illustration tells a story. In wide, peaceful, or narrative scenes (e.g. town streets, busy tavern),
+a second, smaller story happening at the edge of the frame adds depth (e.g. a maid in an upstairs window
+taking in laundry while the bard plays in the alley below).
 
-Rules of the hook:
-
-- **One hook per image.** Exactly one small element. It is the bait for looking twice, not a
-  second action scene.
-- **Small scale, quiet significance.** A single figure or creature mid-action at the frame's edge
-  or deep in the background — smaller, further away, more dimly lit than the main subject. Only
-  viewers who look carefully notice it.
-- **Never interacts with the main subject.** The hook is its own micro-story, absorbed in its own
-  business, not reacting to the spell, weapon or monster.
-- **Grows out of the area.** Draw it from the everyday life of the location: a town street gets a
-  vendor packing up, a messenger boy, a laundress at a window; a cave gets a stray bat, a miner's
-  forgotten lantern still guttering; a forest gets a hunter's fire, a fox slipping through the
-  ferns, a crow eyeing a scrap of travel rations; a dungeon gets a rat with a stolen bone, a
-  discarded torch still smoking, a mural half-hidden behind moss.
-- **Never repeats.** Each illustration gets a fresh hook. Avoid stock choices — a cat watching the
-  fight in every city scene gets stale fast. If you already used the cat-in-a-window, the next
-  city illustration needs a different hook entirely. Keep a mental list of hooks used per area.
-- **Position, hide and count it explicitly.** Say exactly where it is (lower right corner, upper
-  background window, behind the crates), hide it partly behind foreground elements (ferns, a
-  barrel, a rock), and anchor the count — "exactly one rabbit, half-hidden behind ferns" — a
-  stated count is required, as the model tends to duplicate small background creatures otherwise.
-
-Fewer words, smaller figure, further from the action — that is the whole trick.
+**CRITICAL RULES:**
+- **NEVER use background hooks in combat cards, spell duels, or monster cards.** Adding extra animals
+  or figures (rabbits, goats, spiders, marmots) splits the diffusion model's attention, causes attribute
+  bleeding (weapons ending up in animal claws), and makes characters look away from the fight.
+- **Calm scenes only:** Limit hooks strictly to calm environmental vignettes.
+- **One hook maximum:** A single tiny figure or creature mid-action, dim, at the far edge of the frame.
+- **Never interacts:** Completely absorbed in its own quiet business.
 
 ## Template
 
 ```text
-<STYLE>, <suffix such as "premium fantasy art">.
-<SCENE: location, time of day, weather/light, atmosphere>.
-<VIEWPOINT + SUBJECT: who, seen from where, body type, clothing, props, pose, expression>.
-<ACTION + FOCAL EFFECT: what happens, the visual effect, its path from source to target>.
-<SECONDARY CHARACTERS: who, where (position in frame), what they do, expression>.
-<PROPS & BACKGROUND DETAILS: environment elements, positioned explicitly>.
-<SIDE QUEST HOOK: one minor figure/creature mid-action at the frame's edge, small and dimmer>.
-<LIGHTING: secondary light sources, what they illuminate, color contrast with key light>.
-<STYLE TEXTURE: painterly texture, depth, composition>. Ultra HD, 4K, cinematic composition.
+<STYLE>, <craftsmanship descriptor such as "graphic novel ink art">.
+<SCENE: location, atmosphere, terrain>.
+<VIEWPOINT + SUBJECT: who, seen from where, clothing, unambiguous weapon ready, pose, expression>.
+<ACTION: focal combat action, aiming, spell effect with mutual gaze and interaction>.
+<SECONDARY CHARACTERS: who, where, reacting directly with consistent geometry>.
+<PROPS & BACKGROUND DETAILS: environment elements filling the frame>.
+<LIGHTING / SHADING: cross-hatching and shadow placement, or secondary light in color>.
+<STYLE SUMMARY: crisp outlines, dynamic composition, high contrast>.
 ```
 
 ## Negative prompt
 
-Standard block (same for all three target types):
+Use this complete negative prompt block for all card generations:
 
 ```
-watermark, text, distorted anatomy, blurry spell effect, duplicated figures
+unrelated people, extra people, extra animals, duplicate characters, distorted anatomy, extra limbs, extra fingers, malformed hands, floating weapons, dotted lines, dashed lines, connecting lines, diagrams, solid black areas, heavy shadows, gray tones, gray wash, gradient shading, photographic, 3d render, blurry, faint thin lines, pale washed-out strokes, low contrast, empty background, watermark, text, signature
 ```
-
-Do **not** add "extra people" or "extra animals": every illustration now intentionally contains
-exactly one background hook figure, and a negative prompt that bans extras fights that figure and
-invites the model to drop it. Rely on explicit positioning in the prompt instead.
 
 ## Worked example — "Vicious Mockery" spell card
 
@@ -197,12 +185,16 @@ black masses in check.
 
 **Style wording** (positive phrasing, style first):
 
-```text
-Black-and-white hand-drawn ink sketch on a plain white background, bold pure
-black ink lines with strong varying line weight, thick confident contours for
-every figure and background object, high contrast, detailed cross-hatching and
-stippling for shadows.
-```
+- **For full scenes with environment:**
+  ```text
+  Black-and-white hand-drawn ink illustration, bold pure black ink lines with strong varying line weight, thick confident contours, high contrast, detailed cross-hatching for shadows.
+  ```
+  *(Important: Do NOT add "on a plain white background" when describing a full forest, cavern, or street scene. Asking for both a plain white background and a dense scene creates confusing blank white voids in the middle of the frame).*
+
+- **For isolated objects / monster vignettes (no background):**
+  ```text
+  Black-and-white hand-drawn ink sketch, bold pure black ink lines with strong varying line weight, thick confident contours, high contrast, detailed cross-hatching, isolated on a clean white background.
+  ```
 
 **Bold lines, rich background, small black masses.** Thick confident contours
 and cross-hatching give the drawing weight, and small filled black areas (under
@@ -217,57 +209,54 @@ detail.
 **Structure adjustments:**
 
 ```
-1. STYLE      – "Black line ink sketch, bold pure black contours, thick outlines, cross-hatched shadows."
-2. SCENE      – location + objects only; no time-of-day or weather lighting; fill the frame with
+1. STYLE      – "Black-and-white hand-drawn ink illustration, bold pure black ink lines, thick outlines, cross-hatched shadows."
+2. SCENE      – location + terrain; no time-of-day or weather lighting; fill the frame with
                 background detail (trees, rocks, walls, crates) — no empty space
-3. SUBJECT(S) – who/what, viewpoint, clothing, pose — thick contours with hatching
-4. ACTION     – the ONE focal effect (see the mapping section):
-                spell — drawn as line or area (runes, radiating strokes), path from X to Y
-                weapon — the blade/head contour plus its signature marks or runes
-                monster — posture and silhouette, scales/fur as contour textures
-5. DETAILS    – props/background filling the frame, positioned explicitly, no empty zones
-6. SIDE QUEST – the background hook, exactly as in the color version: one small figure from the
-                area's everyday life, small, at the frame's edge, never repeated across illustrations
+3. SUBJECT(S) – who/what, viewpoint, clothing, ready weapon pose — thick contours with hatching
+4. ACTION     – focal combat or spell action:
+                projectile spell — visible physical blast or beam
+                martial / tracking spell — ready combat pose (aiming drawn bow, sighting crossbow, blades poised), mutual gaze
+                weapon — the blade/head contour plus craftsmanship marks
+                monster — posture, anatomy, scales/fur as contour textures
+5. DETAILS    – props/background filling the frame, positioned explicitly
+6. SIDE QUEST – OMIT entirely in combat and spell cards; optional in calm scenes only
 7. SHADE      – cross-hatching and small filled black areas in shadows, bold varied line weight
-8. QUALITY    – "Bold dark linework, cross-hatched shadows, detailed background, crisp high contrast."
+8. QUALITY    – "Crisp black linework, cross-hatched shadows, high contrast, dynamic composition."
 ```
 
-**Negative prompt addition** (append to the standard block):
+**Negative prompt:**
+
+Use the complete unified negative prompt:
 
 ```
-solid black areas, heavy shading, dramatic lighting, gray wash, painterly texture,
-faint thin lines, pale washed-out strokes, low contrast, empty background
+unrelated people, extra people, extra animals, duplicate characters, distorted anatomy, extra limbs, extra fingers, malformed hands, floating weapons, dotted lines, dashed lines, connecting lines, diagrams, solid black areas, heavy shadows, gray tones, gray wash, gradient shading, photographic, 3d render, blurry, faint thin lines, pale washed-out strokes, low contrast, empty background, watermark, text, signature
 ```
 
-### Worked example — "Vicious Mockery", line-art variant
+### Worked example — "Hunter's Mark", line-art combat spell
 
 ```text
-Black-and-white hand-drawn ink sketch on a plain white background, bold pure black ink lines with strong varying line
-weight, thick confident contours for every figure and background object, high contrast, detailed cross-hatching and
-stippling for shadows. A narrow town alley between timber-framed houses with shuttered windows
-and hanging signs, barrels and crates stacked along both walls: in the foreground, seen from behind, a human woman bard
-in richly decorated clothing plays a small ornate harp, elegant posture and slightly raised head, as she casts a spell —
-a wavy ray of runes and radiating strokes arcs from the harp toward the head of a gnomish robber. The robber stands
-backed against a stack of crates, cowering, one hand holding up a dagger, a scarf wrapped over his hair, face wide-eyed
-with fear, cross-hatching on the shadowed side of his clothing and small filled black shadow under the crates. In the
-lower right corner, along the open gutter, a small rat scurries away with a scrap of bread in its mouth, head low,
-intent on its prize. Bold dark linework, cross-hatched shadows, detailed background, crisp high contrast.
-Ultra HD, 4K, detailed composition.
+Black-and-white hand-drawn ink illustration, bold pure black ink lines with strong varying line weight, thick confident contours, high contrast, detailed cross-hatching for shadows. A forest clearing hemmed in by dense birch trunks, ferns, bushes and mossy roots: in the foreground, seen from behind over the right shoulder, an elven woman ranger in leather armor crouches with a recurve bow fully drawn, aiming an arrow intently across the clearing at a fleeing goblin scout. In the middle ground, the goblin stumbles through the ferns in panic, head turned back in terror with eyes locked on the archer. Parallel-stroke hatching on tree trunks and under the ranger's cloak, crisp white highlights, dynamic pursuit composition.
 ```
 
-Negative prompt: standard block + `solid black areas, heavy shading, dramatic lighting, gray wash, painterly texture, faint thin lines, pale washed-out strokes, low contrast, empty background`.
+*(Notice: Active combat readiness with fully drawn bow, no floating runes, no cartoon dashed lines, no lecturing fingers, no distracted background animals, and geometrically consistent: goblin is fleeing away, looking back over shoulder in terror at the hunter).*
+
+### Worked example — "Vicious Mockery", line-art variant (calm narrative setting)
+
+```text
+Black-and-white hand-drawn ink illustration, bold pure black ink lines with strong varying line weight, thick confident contours, high contrast, detailed cross-hatching for shadows. A narrow town alley between timber-framed houses with shuttered windows, barrels and crates stacked along both walls: in the foreground, seen from behind, a human woman bard in richly decorated clothing plays a small ornate harp with confident posture and raised head, singing a mocking insult at a terrified gnomish robber backed against the crates. The robber cowers with wide eyes and hands over his ears, dropping his rusted dagger. Cross-hatching on the shadowed side of clothing and beneath crates, crisp black linework, detailed background, high contrast, engaging composition.
+```
 
 ## Pre-submit checklist
 
-- [ ] Style stated first, concrete and niche (not just "D&D style")
-- [ ] Target type translated into visuals — spell effect path / weapon materials & effects / monster anatomy & habitat
-- [ ] Subject, clothing, pose, expression all described
-- [ ] Game mechanics translated into visuals
+- [ ] Style stated first, concrete and craft-focused
+- [ ] Combat/spell pose shows active readiness (weapons drawn, aiming, lunging; no "half-drawn", no "pointing index finger")
+- [ ] Mutual gaze and geometric plausibility (characters look at each other; no front/chest details if fleeing away)
+- [ ] No artificial connecting dashed lines, no floating video-game HUD runes
+- [ ] Side quest hook omitted in combat/spell cards (used only in calm narrative scenes)
 - [ ] No negation words anywhere
 - [ ] Under 200 words
-- [ ] Positions explicit — nothing ambiguous about who is where
-- [ ] Side quest hook present: one small second-layer story, area-appropriate, not reused from past illustrations, positioned explicitly, secondary in scale and light
-- [ ] Key light + magic light both named, with targets
-- [ ] Quality suffix appended
-- [ ] Aspect ratio chosen for the output format (3:4 for cards)
-- [ ] Line-art variant only: bold confident black lines, cross-hatched shadows, frame filled with background detail; no sparse/faint/delicate vocabulary, no dramatic-lighting/heavy-shadow vocabulary, no large solid black areas
+- [ ] Positions and line-of-sight explicit
+- [ ] No "Ultra HD / 4K / masterpiece" buzzwords; end with concrete craftsmanship descriptors
+- [ ] Aspect ratio chosen for the output format (3:4 for portrait cards)
+- [ ] Complete negative prompt block applied
+- [ ] Line-art variant only: bold confident black lines, cross-hatched shadows, frame filled with background detail; no "on a plain white background" if full environment is described
