@@ -25,7 +25,8 @@ Best practices distilled from official sources:
 5. **Keep it under 200 words.** The official prompt enhancer caps rewrites at ~200 words; staying
    under keeps the model focused.
 6. **Explicit spatial relationships.** Say where each subject is (foreground/background,
-   left/right, upper corner) so characters don't merge or get dropped.
+   left/right, upper corner) so characters don't merge or get dropped. State counts explicitly —
+   "exactly one rabbit" — otherwise small background creatures get duplicated.
 7. **Two-source lighting logic.** Name the key light (e.g. warm dusk) and any secondary magical
    light (spell glow), and say what each one falls on.
 8. **When a face is not visible, say what carries the emotion.** Posture, hair, gestures, raised
@@ -95,9 +96,10 @@ Rules of the hook:
 - **Never repeats.** Each illustration gets a fresh hook. Avoid stock choices — a cat watching the
   fight in every city scene gets stale fast. If you already used the cat-in-a-window, the next
   city illustration needs a different hook entirely. Keep a mental list of hooks used per area.
-- **Position and light it explicitly.** Say exactly where it is (lower right corner, upper
-  background window, behind the crates) and let the lighting leave it in the shade or a distant
-  dimmer key.
+- **Position, hide and count it explicitly.** Say exactly where it is (lower right corner, upper
+  background window, behind the crates), hide it partly behind foreground elements (ferns, a
+  barrel, a rock), and anchor the count — "exactly one rabbit, half-hidden behind ferns" — a
+  stated count is required, as the model tends to duplicate small background creatures otherwise.
 
 Fewer words, smaller figure, further from the action — that is the whole trick.
 
