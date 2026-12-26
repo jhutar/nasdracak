@@ -17,11 +17,15 @@ Best practices distilled from official sources:
 2. **Style first.** Open the prompt with the art style, then describe the scene:
    `Classical Dungeons & Dragons fantasy illustration, oil-painted storybook style, ...`
    (or for line art: `Black-and-white hand-drawn ink illustration, bold pure black ink lines, ...`).
-3. **Describe concrete visuals, not game mechanics or video-game HUD symbols.**
-   - *Direct projectiles / blasts* (Fire Bolt, Magic Missile): depict the visible projectile or arc of energy traveling from caster to target.
-   - *Martial / Tracking / Focus spells* (Hunter's Mark, Hex, Bless): depict **martial readiness and confrontation tension** (e.g. hunter crouching with recurve bow fully drawn, aiming intently down the shaft at the quarry). **DO NOT** invent floating video-game runes, glowing crosshairs, or artificial connecting lines unless specifically requested.
-   - *Physical manifestations* (Ensnaring Strike, Web): depict tangible physical elements (thorny vines coiling, sticky webbing).
-   - *Wards / Defenses* (Shield, Blade Ward): depict a shimmering protective barrier or a defensive weapon stance.
+3. **Describe concrete magical visuals — every spell card must be visibly magical.**
+   An illustration without magic is just an ordinary mundane scene. Every spell card must depict an unmistakable magical phenomenon, integrated naturally into the fantasy scene (never as video-game UI stickers or textbook dashed lines):
+   - *Targeting & Divination spells (Hunter's Mark, True Strike, Guidance):* A delicate, glowing arcane targeting circle, sight ring, or concentric geometric rings of mystical light hovering in the air before the caster's aiming eye or weapon sight, framing the target in magical focus.
+   - *Projectiles & Energy (Fire Bolt, Magic Missile, Thunderwave):* A visible stream, blast, crackling bolt, or wave of energy traveling from the focus/hands toward the target.
+   - *Physical manifestations (Ensnaring Strike, Web):* Tangible physical magical matter (thorny vines bursting and tangling, thick sticky webbing, erupting ice shards).
+   - *Auras & Barriers (Shield, Blade Ward, Bless):* A shimmering geometric or translucent barrier deflecting an attack, or luminous energy encircling the caster or weapon.
+   - *Mental & Supernatural Afflictions (Vicious Mockery, Hex, Hold Person):* Visible magical distortion around the victim (distorted sound waves, cowering in psychic distress, or ethereal shadows clinging to limbs).
+   - *Rule on marks:* If a spell marks or hexes a target, depict it as a floating halo of light or mystical aura in the air, NEVER stamped as a flat 2D tattoo on the creature's fur or skin.
+   - *NEVER use dashed connecting lines:* Never ask for "a line of dashes connecting A to B" (diffusion models render this as a literal technical drawing line `- - -`).
 4. **No negation words.** Official rewriter rule: never say "no X", "without X", "not". Phrase
    positively. "The gnome is the only other person in the alley" not "the robber is alone".
 5. **Keep it under 200 words.** The official prompt enhancer caps rewrites at ~200 words; staying
@@ -63,12 +67,12 @@ Best practices distilled from official sources:
 The main quest changes with the target; everything else stays the same.
 
 - **Spell** — the subject is the caster (who, where, pose, weapon/gesture); the action is the focal
-  interaction.
+  magical interaction.
   - *Projectiles/Blasts (Fire Bolt, Magic Missile):* trace the visible path from hands/staff to target.
-  - *Martial/Tracking/Focus Spells (Hunter's Mark, Hex):* depict the hunter in an active combat stance
-    (aiming a drawn bow, sighting down a crossbow, twin blades drawn) focused intensely on the fleeing or
-    confronted quarry. **Never draw artificial dashed lines, dotted connection paths, or video-game HUD
-    runes.** The spell is expressed through combat tension, aim, and the quarry's fear.
+  - *Targeting/Divination (Hunter's Mark, True Strike):* active combat stance (aiming a drawn bow,
+    sighting a crossbow) with a delicate glowing arcane sight ring / reticle hovering before the eye
+    or weapon sight, framing the target in mystical focus.
+  - *Physical Conjurations (Ensnaring Strike, Web):* physical magical vines, webs, or elemental matter.
   - *Auras/Shields:* a tangible protective shimmer or defensive guard around the caster.
   - *Victim/Quarry:* secondary character reacting naturally. Maintain geometric plausibility (if fleeing
     away from camera, show back/shoulders, never front/chest).
@@ -235,10 +239,10 @@ unrelated people, extra people, extra animals, duplicate characters, distorted a
 ### Worked example — "Hunter's Mark", line-art combat spell
 
 ```text
-Black-and-white hand-drawn ink illustration, bold pure black ink lines with strong varying line weight, thick confident contours, high contrast, detailed cross-hatching for shadows. A forest clearing hemmed in by dense birch trunks, ferns, bushes and mossy roots: in the foreground, seen from behind over the right shoulder, an elven woman ranger in leather armor crouches with a recurve bow fully drawn, aiming an arrow intently across the clearing at a fleeing goblin scout. In the middle ground, the goblin stumbles through the ferns in panic, head turned back in terror with eyes locked on the archer. Parallel-stroke hatching on tree trunks and under the ranger's cloak, crisp white highlights, dynamic pursuit composition.
+Black-and-white hand-drawn ink illustration, bold pure black ink lines with strong varying line weight, thick confident contours, high contrast, detailed cross-hatching for shadows. A forest clearing hemmed in by dense birch trunks, ferns, bushes and mossy roots: in the foreground, seen from behind over the right shoulder, an elven woman ranger in leather armor crouches with a recurve bow fully drawn, aiming an arrow intently across the clearing at a fleeing goblin scout. Hovering in the air directly before her aiming eye and bowstring is a delicate, glowing arcane targeting circle made of fine white geometric light rings, framing the distant goblin in mystical focus. In the middle ground, the goblin stumbles through the ferns in panic, head turned back in terror with eyes locked on the archer. Parallel-stroke hatching on tree trunks and under the ranger's cloak, crisp white highlights, dynamic pursuit composition.
 ```
 
-*(Notice: Active combat readiness with fully drawn bow, no floating runes, no cartoon dashed lines, no lecturing fingers, no distracted background animals, and geometrically consistent: goblin is fleeing away, looking back over shoulder in terror at the hunter).*
+*(Notice: Active combat readiness with fully drawn bow, an organic divination targeting circle rather than cartoon dashed lines or flat skin tattoos, no lecturing fingers, no distracted background animals, and geometrically consistent: goblin is fleeing away, looking back over shoulder in terror at the hunter).*
 
 ### Worked example — "Vicious Mockery", line-art variant (calm narrative setting)
 
