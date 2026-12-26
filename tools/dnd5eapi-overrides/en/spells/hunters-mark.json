@@ -1,0 +1,41 @@
+{
+  "index": "hunters-mark",
+  "casting_time": "Bonus Action",
+  "classes": [
+    {
+      "index": "ranger",
+      "name": "Ranger",
+      "url": "/api/2024/classes/ranger"
+    }
+  ],
+  "components": [
+    "V"
+  ],
+  "concentration": true,
+  "damage": {
+    "damage_type": {
+      "index": "force",
+      "name": "Force",
+      "url": "/api/2024/damage-types/force"
+    },
+    "damage_at_slot_level": {
+      "1": "1d6"
+    }
+  },
+  "description": "You magically mark one creature you can see within range as your quarry, and a subtle arcane sigil hovers over it as long as you hold your Concentration. While the mark lasts, your attacks against that creature bite deeper: every time you hit it with an attack roll, you deal an extra 1d6 Force damage, and you have Advantage on any Wisdom (Perception or Survival) check you make to track it down. If the target drops to 0 Hit Points before the spell ends, you can take a Bonus Action to pass the mark to a new creature you can see within range, so the hunt goes on without missing a step.",
+  "duration": "up to 1 hour",
+  "higher_level": "Your Concentration can last longer with a spell slot of level 3-4 (up to 8 hours) or 5+ (up to 24 hours).",
+  "level": 1,
+  "name": "Hunter's Mark",
+  "range": "90 feet",
+  "ritual": false,
+  "school": {
+    "index": "divination",
+    "name": "Divination",
+    "url": "/api/2024/magic-schools/divination"
+  },
+  "updated_at": "2026-09-12T22:42:40.697Z",
+  "url": "/api/2024/spells/hunters-mark",
+  "subclasses": [],
+  "roll": ""
+}

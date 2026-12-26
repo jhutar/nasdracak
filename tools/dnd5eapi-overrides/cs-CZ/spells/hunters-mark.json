@@ -1,0 +1,41 @@
+{
+  "index": "hunters-mark",
+  "casting_time": "1 bonusová akce",
+  "classes": [
+    {
+      "index": "ranger",
+      "name": "Ranger",
+      "url": "/api/2024/classes/ranger"
+    }
+  ],
+  "components": [
+    "V"
+  ],
+  "concentration": true,
+  "damage": {
+    "damage_type": {
+      "index": "force",
+      "name": "Silové",
+      "url": "/api/2024/damage-types/force"
+    },
+    "damage_at_slot_level": {
+      "1": "1d6"
+    }
+  },
+  "description": "Magicky označíš jednoho tvora, kterého vidíš v dosahu, jako svou kořist a nad ním se po dobu tvé koncentrace vznáší nenápadný magický znak. Dokud znamení trvá, tvoje útoky proti tomuto tvorovi pronikají hlouběji: pokaždé, když ho zasáhneš hodem na útok, způsobíš mu navíc 1d6 silového poškození, a zároveň máš výhodu na každé ověření Moudrosti (Vnímání nebo Přežití), které provedeš, abys ho vystopoval. Pokud cíl klesne na 0 životů dřív, než kouzlo skončí, můžeš pomocí bonusové akce přenést znamení na nového tvora, kterého vidíš v dosahu, a lov tak pokračuje bez jediného zaváhání.",
+  "duration": "Až 1 hodina",
+  "higher_level": "Tvá koncentrace může trvat déle: s kouzelným slotem 3.–4. úrovně až 8 hodin, se slotem 5. úrovně a vyšším až 24 hodin.",
+  "level": 1,
+  "name": "Znamení lovce",
+  "range": "90 stop",
+  "ritual": false,
+  "school": {
+    "index": "divination",
+    "name": "Věštění",
+    "url": "/api/2024/magic-schools/divination"
+  },
+  "updated_at": "2026-09-12T22:42:40.697Z",
+  "url": "/api/2024/spells/hunters-mark",
+  "subclasses": [],
+  "roll": ""
+}
