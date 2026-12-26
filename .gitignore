@@ -13,8 +13,10 @@ pagebreak/
 pangamebook/
 svg_stack/
 
-# Generated card art (created by cards/new-card.sh, not committed)
-cards/images/
+# Generated card art (created by cards/new-card.sh, not committed);
+# image prompts are kept and committed.
+cards/images/*
+!cards/images/*.prompt.txt
 
 # Gamebook
 gamebook/opustena_magova_vez-raw.pdf
