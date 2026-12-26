@@ -1,0 +1,56 @@
+{
+  "index": "ensnaring-strike",
+  "casting_time": "Bonusová akce, kterou provedeš ihned poté, co zasáhneš tvora zbraní",
+  "classes": [
+    {
+      "index": "ranger",
+      "name": "Ranger",
+      "url": "/api/2024/classes/ranger"
+    }
+  ],
+  "components": [
+    "V"
+  ],
+  "concentration": true,
+  "damage": {
+    "damage_type": {
+      "index": "piercing",
+      "name": "Bodné",
+      "url": "/api/2024/damage-types/piercing"
+    },
+    "damage_at_slot_level": {
+      "1": "1d6",
+      "2": "2d6",
+      "3": "3d6",
+      "4": "4d6",
+      "5": "5d6",
+      "6": "6d6",
+      "7": "7d6",
+      "8": "8d6",
+      "9": "9d6"
+    }
+  },
+  "description": "Ve chvíli, kdy se tvá zbraň zaboří do cíle, vyrazí z rány trnité liány a rychle se obtáčí kolem celého jeho těla. Cíl si hodí záchranný hod na Sílu, přičemž tvor Velké velikosti nebo větší má v tomto hodu Výhodu. Při neúspěchu se liány pevně stáhnou a spoutají cíl, který má do konce kouzla stav Zpoutaný. Při úspěchu liány uschnou a rozpadnou se a kouzlo skončí.\n  Dokud je cíl Zpoutaný, liány se mu zarývají hlouběji a na začátku každého jeho tahu utrpí 1d6 bodného poškození. Cíl nebo jakýkoli tvor v jeho dosahu může vynaložit akci a hodit si na Sílu (Atletika) proti tvému DC, aby se z pout vytrhl; při úspěchu kouzlo skončí.",
+  "duration": "až 1 minutu",
+  "higher_level": "Poškození se zvýší o 1d6 za každou úroveň kouzelného slotu nad 1.",
+  "level": 1,
+  "name": "Splétající úder",
+  "range": "Ty sám",
+  "ritual": false,
+  "school": {
+    "index": "conjuration",
+    "name": "Vyvolávání",
+    "url": "/api/2024/magic-schools/conjuration"
+  },
+  "updated_at": "2026-11-28T21:37:40.932Z",
+  "url": "/api/2024/spells/ensnaring-strike",
+  "dc": {
+    "dc_type": {
+      "index": "str",
+      "name": "STR",
+      "url": "/api/2024/ability-scores/str"
+    },
+    "dc_success": "other"
+  },
+  "subclasses": []
+}
