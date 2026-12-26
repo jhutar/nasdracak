@@ -30,7 +30,7 @@
       "9": "9d6"
     }
   },
-  "description": "The moment your weapon bites into the target, thorny vines burst from the wound and twist around its body. The creature makes a Strength saving throw, and a Large or larger creature has Advantage on this save. On a failed save, the vines tighten their grip and bind the target, leaving it with the Restrained condition until the spell ends. On a successful save, the vines wither and crumble away, and the spell ends.\n  While Restrained, the target takes 1d6 Piercing damage at the start of each of its turns as the vines dig deeper. The target, or a creature within reach of it, can take an action to make a Strength (Athletics) check against your spell save DC to tear free; on a success, the spell ends.",
+  "description": "Your blade sinks deep into the creature, and in that same instant thorny green vines burst from the wound, whipping outward and coiling around its body before it can react. The creature must make a Strength saving throw, and a Large or larger creature has Advantage on this save. On a failed save, the vines tighten their grip and bind the target, leaving it with the Restrained condition for the spell's duration. On a successful save, the vines shrivel and crumble to dust, and the spell ends.\n  While the target is Restrained, the vines dig deeper into its flesh, dealing 1d6 Piercing damage at the start of each of its turns. The target, or a creature within reach of it, can take an action to make a Strength (Athletics) check against your spell save DC to tear itself free; on a success, the spell ends.",
   "duration": "up to 1 minute",
   "higher_level": "The damage increases by 1d6 for each spell slot level above 1.",
   "level": 1,

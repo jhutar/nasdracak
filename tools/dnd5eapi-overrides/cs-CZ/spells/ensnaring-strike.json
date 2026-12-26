@@ -30,7 +30,7 @@
       "9": "9d6"
     }
   },
-  "description": "Ve chvíli, kdy se tvá zbraň zaboří do cíle, vyrazí z rány trnité liány a rychle se obtáčí kolem celého jeho těla. Cíl si hodí záchranný hod na Sílu, přičemž tvor Velké velikosti nebo větší má v tomto hodu Výhodu. Při neúspěchu se liány pevně stáhnou a spoutají cíl, který má do konce kouzla stav Zpoutaný. Při úspěchu liány uschnou a rozpadnou se a kouzlo skončí.\n  Dokud je cíl Zpoutaný, liány se mu zarývají hlouběji a na začátku každého jeho tahu utrpí 1d6 bodného poškození. Cíl nebo jakýkoli tvor v jeho dosahu může vynaložit akci a hodit si na Sílu (Atletika) proti tvému DC, aby se z pout vytrhl; při úspěchu kouzlo skončí.",
+  "description": "Tvá zbraň se zaboří hluboko do tvora a v tu samou chvíli z rány vyrazí trnité zelené liány, které se vymrští a obtáčí kolem jeho těla dřív, než stačí zareagovat. Cíl si musí hodit záchranný hod na Sílu, přičemž tvor Velké velikosti nebo větší má v tomto hodu Výhodu. Při neúspěšném hodu liány sevření utáhnou a spoutají cíl, který má po dobu trvání kouzla stav Zpoutaný. Při úspěšném hodu liány uschnou a rozpadnou se v prach a kouzlo skončí.\n  Dokud je cíl Zpoutaný, liány se mu zarývají hlouběji do masa a na začátku každého jeho tahu utrpí 1d6 bodného poškození. Cíl, nebo tvor v jeho dosahu, může vynaložit akci a hodit si na Sílu (Atletika) proti tvému záchrannému cíli kouzla, aby se z pout vytrhl; při úspěchu kouzlo skončí.",
   "duration": "až 1 minutu",
   "higher_level": "Poškození se zvýší o 1d6 za každou úroveň kouzelného slotu nad 1.",
   "level": 1,
