@@ -22,7 +22,7 @@
       "1": "1d6"
     }
   },
-  "description": "Magicky si označíš jedno stvoření, které vidíš v dosahu, za svou kořist a vyčleníš ho ze všeho, co tě obklopuje. Dokud kouzlo neskončí, způsobíš cíli při každém zásahu hodem na útok o 1d6 silového poškození navíc a zároveň máš Výhodu na jakýkoli hod na Moudrost (Vnímání nebo Přežití), kterým se ho snažíš najít.\n   Pokud cíl klesne na 0 životů dříve, než kouzlo skončí, můžeš použít Bonusovou akci k přesunutí známky na nové stvoření, které vidíš v dosahu.",
+  "description": "Vyslovíš slovo moci a přes stvoření, které si zvolíš, se snese jemná stříbřitá známka – runa z hvězdného světla, kterou umí přečíst jen tvé oči. Toto stvoření je nyní tvá kořist, vyjmutá ze všeho, co ho obklopuje. Dokud udržíš Soustředění, lov zbystří každý tvůj smysl: pokaždé, když cíl zasáhneš hodem na útok, způsobíš mu o 1d6 silového poškození navíc, a tvé smysly se k tvé kořisti napnou jako tětiva, takže máš Výhodu na jakýkoli hod na Moudrost (Vnímání nebo Přežití), kterým se ji snažíš najít.\n   Pokud tvá kořist klesne na 0 životů dříve, než kouzlo skončí, známka nevyhasne. Za Bonusovou akci ji vrhneš na nové stvoření, které vidíš v dosahu, a lov pokračuje bez přestávky.",
   "duration": "až 1 hodinu",
   "higher_level": "Tvé Soustředění může vydržet déle, pokud použiješ kouzelný slot úrovně 3–4 (až 8 hodin) nebo 5+ (až 24 hodin).",
   "level": 1,

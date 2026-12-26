@@ -22,7 +22,7 @@
       "1": "1d6"
     }
   },
-  "description": "You magically mark one creature you can see within range as your quarry, singling it out from the world around you. Until the spell ends, you deal an extra 1d6 Force damage to the target whenever you hit it with an attack roll, and you also have Advantage on any Wisdom (Perception or Survival) check you make to find it.\n   If the target drops to 0 Hit Points before this spell ends, you can take a Bonus Action to move the mark to a new creature you can see within range.",
+  "description": "You speak a word of power and a faint, silvery sigil settles over the creature you choose, a rune of starlight that only your eyes can read. That creature is now your quarry, cut out from the world around it. While you concentrate, the hunt sharpens everything about you: each time you hit the target with an attack roll, you deal an extra 1d6 Force damage, and your senses stretch taut toward your prey, granting you Advantage on any Wisdom (Perception or Survival) check you make to find it.\n   If your quarry falls to 0 Hit Points before the spell ends, the mark does not gutter out. With a Bonus Action, you fling the mark onto a new creature you can see within range, and the hunt goes on without a pause.",
   "duration": "up to 1 hour",
   "higher_level": "Your Concentration can last longer with a spell slot of level 3-4 (up to 8 hours) or 5+ (up to 24 hours).",
   "level": 1,
