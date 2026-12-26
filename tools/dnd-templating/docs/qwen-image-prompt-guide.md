@@ -57,7 +57,10 @@ The main quest changes with the target; everything else stays the same.
 
 - **Spell** — the subject is the caster (who, where, pose, gesture); the action is the ONE effect
   with a clear path from source to target (ray arcing, rune burst, aura radiating). The spell's
-  victim is a secondary character.
+  victim is a secondary character. Pick the depicted moment that follows from how the spell is
+  actually used, so the scene survives a second look: a mark cast to track a quarry lands on prey
+  already fleeing (the hunter needs to track it), a fear effect drives a crowd before the caster,
+  a fireball meets a charging line.
 - **Weapon** — the subject is the weapon itself: get the camera on it (held aloft, planted in the
   ground, half-drawn from its scabbard) and describe material, craftsmanship, size, wear. The
   action is what declares its character: a magical weapon gets a signature effect (flame weeping
