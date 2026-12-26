@@ -52,5 +52,6 @@
     },
     "dc_success": "other"
   },
+  "roll": "Cíl hází záchranný hod na SIL proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost",
   "subclasses": []
 }

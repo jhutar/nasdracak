@@ -52,5 +52,6 @@
     },
     "dc_success": "other"
   },
+  "roll": "Target rolls a saving throw on STR against your DC: 8 + Spellcasting Ability Modifier + Proficiency Bonus",
   "subclasses": []
 }
