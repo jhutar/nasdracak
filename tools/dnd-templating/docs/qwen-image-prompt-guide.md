@@ -58,29 +58,11 @@ Best practices distilled from official sources:
 
 ## Negative prompt
 
-Official (Chinese, from the README):
-
-```
-低分辨率，低画质，肢体畸形，手指畸形，画面过饱和，蜡像感，人脸无细节，过度光滑，画面具有AI感。构图混乱。文字模糊，扭曲。
-```
-
-Scene-specific additions (English, appended):
+Scene-specific additions:
 
 ```
 extra people, extra animals, watermark, text, distorted anatomy, blurry spell effect
 ```
-
-## Settings
-
-| Parameter        | Value                       |
-| ---------------- | --------------------------- |
-| aspect ratio     | 3:4 or 4:3 (portrait = cards) |
-| num_inference_steps | 50                       |
-| true_cfg_scale   | 4.0                         |
-| seed             | fixed (for reproducibility) |
-| negative_prompt  | see above                   |
-
-Official ratio set: 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3.
 
 ## Worked example — "Vicious Mockery" spell card
 
@@ -99,59 +81,48 @@ the cat's eyes, contrasting with the warm evening light. Rich painterly texture,
 engaging composition. Ultra HD, 4K, cinematic composition.
 ```
 
-Negative prompt: official Chinese block + `extra people, extra animals, watermark, text, distorted anatomy, blurry spell effect`.
-
 ## Variant — black-and-white line art (laser printing)
 
 For cards printed on black-and-white laser printers: tonal, painterly images
-come out as gray mush or solid black blobs. Line art prints clean.
+come out as gray mush or solid black blobs. Line art prints clean. Pure
+outlines alone look flat, though — light hatching adds depth and prints fine.
 
 **Style wording** (positive phrasing, style first):
 
 ```text
-Simple black line art, clean thin contour outlines on a plain white background,
-like a coloring-book page. Mostly open white space, sparse linework.
-Depth shown by overlapping outlines and varied line weight only.
+Black-and-white hand-drawn ink sketch on a plain white background, use pure
+black ink lines, varying line weight, high contrast and detailed cross-hatching
+for depth. Dense cross-hatching and stippling for shadows, subtle ink splatters.
 ```
 
-**Skip the LIGHTING and STYLE TEXTURE sections.** Words like *light, shadow,
-glow, tonal shading, cross-hatching, stippling, painterly texture, dramatic
-lighting* pull the model into dark filled areas. In line art, "light" is just
-ink on paper versus bare paper — say nothing about it.
+**Allow hatching, skip dramatic lighting.** Fine parallel-stroke hatching
+and sparse shading give the drawing depth and volume, and they print cleanly.
+Words like *dramatic lighting, heavy shadows, glow, solid black areas,
+painterly texture* pull the model into large dark filled areas that turn into
+blobs on a laser printer. Keep any shading light, sparse and small.
 
 **Structure adjustments:**
 
 ```
-1. STYLE      – "Simple black line art, clean contour outlines on a plain white background."
+1. STYLE      – "Simple black line ink sketch, clean contour outlines, hatching for image depth."
 2. SCENE      – location + objects only; no time-of-day or weather lighting
-3. SUBJECT(S) – who/what, viewpoint, clothing, pose — described as contours
-4. ACTION     – the ONE effect drawn as lines: an arc, a spiral, runes, radiating strokes, with its path from X to Y
-5. DETAILS    – props/background, positioned explicitly, kept minimal
-6. QUALITY    – "Sparse linework, open white space, clear readable shapes."
-               + ", Ultra HD, 4K, clean uncluttered composition."
+3. SUBJECT(S) – who/what, viewpoint, clothing, pose — contours with hatching
+4. ACTION     – (only if expressing a spell) the ONE effect drawn as line or area (depends on the spell), consider using runes, radiating strokes, spell effect with its path from X to Y
+5. DETAILS    – props/background, positioned explicitly, optionally add one more important unrelated character watching the scene from the background (e.g. cat when in city, spider when in a cave, rabbit when in wood - be creative, we want to add another entity to the image to make it a live scene, not dead boring image)
+6. SHADE      – light hatching or sparse parallel strokes for depth, kept small and sparse
+7. QUALITY    – "Clean linework, hatching for depth, clear readable shapes, clean uncluttered composition."
 ```
 
 **Negative prompt addition** (append to the standard block):
 
 ```
-shading, cross-hatching, stippling, solid black areas, gray tones, shadows, painterly texture
+solid black areas, heavy shading, dramatic lighting, gray wash, painterly texture
 ```
 
 ### Worked example — "Vicious Mockery", line-art variant
 
 ```text
-Simple black line art, clean thin contour outlines on a plain white background, like a coloring-book page.
-A narrow town alley drawn with sparse linework: in the foreground, seen from behind, a human woman bard in
-richly decorated clothing plays a small ornate harp, elegant posture and slightly raised head as she casts
-a spell — a wavy ray drawn as two curved parallel lines arcs from the harp toward the head of a gnomish
-robber. The robber, the only other figure in the alley, stands backed against a stack of crates, cowering,
-one hand holding up a dagger, a scarf wrapped over his hair, face wide-eyed with fear. Wooden barrels and
-crates line the alley walls on either side, drawn as simple outlines. In the upper left background,
-a cat sits on a crate watching the spell, its ears perked. Sparse linework, open white space, clear
-readable shapes. Ultra HD, 4K, clean uncluttered composition.
 ```
-
-Negative prompt: official Chinese block + `extra people, extra animals, watermark, text, distorted anatomy, blurry spell effect` + the line-art addition above.
 
 ## Pre-submit checklist
 
@@ -163,6 +134,5 @@ Negative prompt: official Chinese block + `extra people, extra animals, watermar
 - [ ] Positions explicit — nothing ambiguous about who is where
 - [ ] Key light + magic light both named, with targets
 - [ ] Quality suffix appended
-- [ ] Negative prompt in place
 - [ ] Aspect ratio chosen for the output format (3:4 for cards)
-- [ ] Line-art variant only: outlines-only wording, no lighting/texture/shading vocabulary
+- [ ] Line-art variant only: light hatching allowed for depth, no dramatic-lighting/heavy-shadow vocabulary, no large black areas
