@@ -81,7 +81,7 @@ Mirrors the `dndmonster` box: a `key: value` block followed by the body
 | `damage` | *Damage: …* line, e.g. `1d4 psychic` |
 | `roll` | the "how to roll it" strip, e.g. `Target rolls a saving throw on WIS against your DC: 8 + Spellcasting Ability Modifier + Proficiency Bonus` |
 
-The strip renders as a `How to roll:` box with your `roll` text — a practical hint on how to resolve the spell (saving throw vs. your DC, spell attack vs. Armor Class, …).
+The strip renders as a `How to roll:` box with your `roll` text — a practical hint on how to resolve the spell (saving throw vs. your DC, spell attack vs. Armor Class, …). An empty `roll` (`"roll": ""` in the override) renders no strip at all; `roll: TODO` marks a wording the pipeline leaves for curation.
 
 ## Weapon cards: `::: dndweapon`
 

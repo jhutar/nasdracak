@@ -295,8 +295,11 @@ roll: You attack with 1d20 + Strength or Dexterity Modifier + Proficiency Bonus 
 Emits a `::: dndspell` box for the **cards** pipeline. Display strings are
 curated, so the override may give scalar fields as final strings instead of
 API objects: `damage` (e.g. `1d4 psychic`), `school` (name), `components`
-(`V, S`). Missing `roll` falls back to a generated saving-throw hint from
-`dc` (`Target rolls a saving throw on {ABILITY} against your DC: 8 + …`).
+(`V, S`). Missing `roll` falls back to a generated hint from `dc` / `attack_type`
+(`Target rolls a saving throw on {ABILITY} against your DC: 8 + …` for save
+spells, `Make a {ranged|melee} spell attack against the target` for attack
+spells); a spell with both uses `TODO` until curated, and an override
+`"roll": ""` hides the strip.
 
 Key mapping from the 2024 JSON + override notes:
 
@@ -310,7 +313,7 @@ Key mapping from the 2024 JSON + override notes:
 | `components` | list joined `", "` (or string override) |
 | `concentration` / `ritual` | bool → `true`/`false` |
 | `damage` | string override verbatim, else `damage_at_(character|slot)_level.1 + damage_type.name.lower()` |
-| `roll` | string override verbatim, else generated from `dc` |
+| `roll` | string override verbatim (`""` hides the strip), else generated from `dc`/`attack_type`, else `TODO` when curation is needed |
 | `description` | body after `---`; list = one paragraph per element, single string = one paragraph |
 
 `dnd5eapi.py get spells/vicious-mockery`

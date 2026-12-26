@@ -339,13 +339,23 @@ def spell_damage_str(damage):
 
 
 def spell_roll_str(resource):
-    """Practical saving-throw hint from `dc` (2024), when no curated roll."""
+    """Practical roll hint from `dc` / `attack_type` (2024), when no curated roll.
+
+    Deterministic: a save-only or attack-only spell gets a generated hint, a
+    spell with both needs curated wording (None → renderer uses TODO), one
+    with neither needs no roll at all ("").
+    """
     dc = resource.get("dc") or {}
     ability = (dc.get("dc_type") or {}).get("name", "")
-    if not ability:
-        return ""
-    return (f"Target rolls a saving throw on {ability} against your DC: "
-            f"8 + Spellcasting Ability Modifier + Proficiency Bonus")
+    attack = resource.get("attack_type")  # "ranged" / "melee" / absent
+    if attack and ability:
+        return None
+    if attack:
+        return f"Make a {attack} spell attack against the target"
+    if ability:
+        return (f"Target rolls a saving throw on {ability} against your DC: "
+                f"8 + Spellcasting Ability Modifier + Proficiency Bonus")
+    return ""
 
 
 def paragraphs_str(value):
@@ -361,8 +371,9 @@ def render_spell(resource):
     Most display strings are curated (casting_time wording, damage, roll,
     school/name translation) — the whole resource is replaceable via override,
     and scalar fields may be given as final strings instead of API objects
-    (damage, school, components). `roll` falls back to a generated
-    saving-throw hint from `dc`.
+    (damage, school, components). `roll` falls back to attack/save heuristics;
+    an empty-string `roll` hides the "how to roll" strip, `TODO` marks a
+    wording left for curation (attack + save spells).
     """
     school = resource.get("school")
     school_name = school.get("name") if isinstance(school, dict) else school
@@ -385,8 +396,12 @@ def render_spell(resource):
     dmg = spell_damage_str(resource.get("damage"))
     if dmg:
         lines.append(f"damage: {dmg}")
-    roll = resource.get("roll") or spell_roll_str(resource)
-    if roll:
+    roll = resource.get("roll")
+    if roll is None:  # not curated — code decides
+        roll = spell_roll_str(resource)
+        if roll is None:  # attack + save → wording needs curation
+            roll = "TODO"
+    if roll:  # empty string = no "how to roll" strip
         lines.append(f"roll: {roll}")
 
     paragraphs = paragraphs_str(resource.get("description"))
@@ -456,6 +471,11 @@ def main(argv=None):
     if args.dump_override:
         # Always re-fetch: the dump point is seeding/refreshing the override.
         resource = fetch(collection, index, args.lang)
+        if collection == "spells" and "roll" not in resource:
+            # Seed the curated roll field: generated hint, "" (no strip) or
+            # TODO when a wording needs curation (attack + save spells).
+            default = spell_roll_str(resource)
+            resource["roll"] = "TODO" if default is None else default
         write_override(opath, resource)
     elif opath.exists():
         resource = json.loads(opath.read_text())
