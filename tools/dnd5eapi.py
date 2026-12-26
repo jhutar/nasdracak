@@ -351,7 +351,8 @@ def spell_roll_str(resource):
     if attack and ability:
         return None
     if attack:
-        return f"Make a {attack} spell attack against the target"
+        return (f"Make a {attack} spell attack against the target with 1d20 + "
+                f"Spellcasting Ability Modifier + Proficiency Bonus")
     if ability:
         return (f"Target rolls a saving throw on {ability} against your DC: "
                 f"8 + Spellcasting Ability Modifier + Proficiency Bonus")

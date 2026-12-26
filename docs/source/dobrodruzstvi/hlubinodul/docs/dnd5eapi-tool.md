@@ -297,8 +297,9 @@ curated, so the override may give scalar fields as final strings instead of
 API objects: `damage` (e.g. `1d4 psychic`), `school` (name), `components`
 (`V, S`). Missing `roll` falls back to a generated hint from `dc` / `attack_type`
 (`Target rolls a saving throw on {ABILITY} against your DC: 8 + …` for save
-spells, `Make a {ranged|melee} spell attack against the target` for attack
-spells); a spell with both uses `TODO` until curated, and an override
+spells, `Make a {ranged|melee} spell attack against the target with 1d20 + Spellcasting
+Ability Modifier + Proficiency Bonus` for attack spells); a spell with both uses
+`TODO` until curated, and an override
 `"roll": ""` hides the strip.
 
 Key mapping from the 2024 JSON + override notes:
