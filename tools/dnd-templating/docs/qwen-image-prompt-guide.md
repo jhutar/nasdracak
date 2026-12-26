@@ -122,7 +122,18 @@ solid black areas, heavy shading, dramatic lighting, gray wash, painterly textur
 ### Worked example — "Vicious Mockery", line-art variant
 
 ```text
+Black-and-white hand-drawn ink sketch on a plain white background, pure black ink lines with varying line weight,
+high contrast, detailed cross-hatching for depth, dense cross-hatching and stippling for shadows, subtle ink splatters.
+A narrow town alley: in the foreground, seen from behind, a human woman bard in richly decorated clothing plays a small
+ornate harp, elegant posture and slightly raised head, as she casts a spell — a wavy ray of runes and radiating strokes
+arcs from the harp toward the head of a gnomish robber. The robber, the only other figure in the alley, stands backed
+against a stack of crates, cowering, one hand holding up a dagger, a scarf wrapped over his hair, face wide-eyed with
+fear, cross-hatching on the shaded side of his clothing. Wooden barrels and crates line the alley walls on either side,
+drawn as outlines with hatching under the rims. In the upper left background, a cat sits on a crate watching the spell,
+its ears perked. Clean linework, hatching for depth, clear readable shapes. Ultra HD, 4K, clean uncluttered composition.
 ```
+
+Negative prompt: standard block + `solid black areas, heavy shading, dramatic lighting, gray wash, painterly texture`.
 
 ## Pre-submit checklist
 
