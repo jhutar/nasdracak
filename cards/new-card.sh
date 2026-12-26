@@ -75,9 +75,9 @@ else
   PI_PROMPT=$(cat <<EOF
 Hello Pi. Please do four jobs for the D&D resource $TARGET in this repository.
 
-1. If you are working on a spell, add how to roll instructions: Review the `roll` field in both English $EN_JSON and Czech $CS_JSON override files (already seeded by the renderer: a generated hint, \`TODO\` where wording needs curation, empty string where no roll is needed).
+1. If you are working on a spell, add how to roll instructions: Review the \`roll\` field in both English $EN_JSON and Czech $CS_JSON override files (already seeded by the renderer: a generated hint, \`TODO\` where wording needs curation, empty string where no roll is needed).
    - Main goal of this field to give a newbie player simple cookbook on how to use the spell in a game.
-   - If the spell does not have any mechanics that need player or DM to roll something, keep `roll` field value empty in both files — the card then shows no "how to roll" strip.
+   - If the spell does not have any mechanics that need player or DM to roll something, keep \`roll\` field value empty in both files — the card then shows no "how to roll" strip.
    - Replace \`TODO\` with a proper English "How to roll" hint in $EN_JSON and its Czech translation in $CS_JSON.
    - Double-check generated non-empty hints if it matches spell description.
    - English wording conventions: \`Target rolls a saving throw on {ABILITY} against your DC: 8 + Spellcasting Ability Modifier + Proficiency Bonus\` and \`Make a {ranged|melee} spell attack against the target with 1d20 + Spellcasting Ability Modifier + Proficiency Bonus\`. Czech wording must follow the existing overrides' convention (see roll fields in tools/dnd5eapi-overrides/cs-CZ/spells/*.json): \`Cíl hází záchranný hod na {ABILITY} proti tvému DC: 8 + Modifikátor sesílací vlastnosti + Bonus za zdatnost\` ans \`Útoč na {blízko|dálku} s tvým sesílacím útočným bonusem 1d20 + Modifikátor sesílací vlastnosti + Bonus za zdatnost\`.
