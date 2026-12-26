@@ -188,61 +188,72 @@ that sells the dragon's size.
 
 For cards printed on black-and-white laser printers: tonal, painterly images
 come out as gray mush or solid black blobs. Line art prints clean. Pure
-outlines alone look flat, though — light hatching adds depth and prints fine.
+outlines alone look flat, though — and timid wording produces the opposite
+failure: faint, thin, washed-out strokes on an almost empty background. Ask for
+bold confident ink and a fully drawn background, and keep only the large solid
+black masses in check.
 
 **Style wording** (positive phrasing, style first):
 
 ```text
-Black-and-white hand-drawn ink sketch on a plain white background, use pure
-black ink lines, varying line weight, high contrast and detailed cross-hatching
-for depth. Dense cross-hatching and stippling for shadows, subtle ink splatters.
+Black-and-white hand-drawn ink sketch on a plain white background, bold pure
+black ink lines with strong varying line weight, thick confident contours for
+every figure and background object, high contrast, detailed cross-hatching and
+stippling for shadows.
 ```
 
-**Allow hatching, skip dramatic lighting.** Fine parallel-stroke hatching
-and sparse shading give the drawing depth and volume, and they print cleanly.
-Words like *dramatic lighting, heavy shadows, glow, solid black areas,
-painterly texture* pull the model into large dark filled areas that turn into
-blobs on a laser printer. Keep any shading light, sparse and small.
+**Bold lines, rich background, small black masses.** Thick confident contours
+and cross-hatching give the drawing weight, and small filled black areas (under
+barrels, inside hoods, behind rocks) print fine. Words like *sparse, light,
+subtle, faint, delicate, clean, uncluttered* pull the model toward thin
+washed-out strokes and empty backgrounds. Words like *dramatic lighting, heavy
+shadows, glow, solid black areas, painterly texture* pull it into large dark
+filled regions that turn into blobs on a laser printer. Aim for bold varied
+lines, hatched shadows and every part of the frame filled with background
+detail.
 
 **Structure adjustments:**
 
 ```
-1. STYLE      – "Simple black line ink sketch, clean contour outlines, hatching for image depth."
-2. SCENE      – location + objects only; no time-of-day or weather lighting
-3. SUBJECT(S) – who/what, viewpoint, clothing, pose — contours with hatching
+1. STYLE      – "Black line ink sketch, bold pure black contours, thick outlines, cross-hatched shadows."
+2. SCENE      – location + objects only; no time-of-day or weather lighting; fill the frame with
+                background detail (trees, rocks, walls, crates) — no empty space
+3. SUBJECT(S) – who/what, viewpoint, clothing, pose — thick contours with hatching
 4. ACTION     – the ONE focal effect (see the mapping section):
                 spell — drawn as line or area (runes, radiating strokes), path from X to Y
                 weapon — the blade/head contour plus its signature marks or runes
                 monster — posture and silhouette, scales/fur as contour textures
-5. DETAILS    – props/background, positioned explicitly
+5. DETAILS    – props/background filling the frame, positioned explicitly, no empty zones
 6. SIDE QUEST – the background hook, exactly as in the color version: one small figure from the
                 area's everyday life, small, at the frame's edge, never repeated across illustrations
-7. SHADE      – light hatching or sparse parallel strokes for depth, kept small and sparse
-8. QUALITY    – "Clean linework, hatching for depth, clear readable shapes, clean uncluttered composition."
+7. SHADE      – cross-hatching and small filled black areas in shadows, bold varied line weight
+8. QUALITY    – "Bold dark linework, cross-hatched shadows, detailed background, crisp high contrast."
 ```
 
 **Negative prompt addition** (append to the standard block):
 
 ```
-solid black areas, heavy shading, dramatic lighting, gray wash, painterly texture
+solid black areas, heavy shading, dramatic lighting, gray wash, painterly texture,
+faint thin lines, pale washed-out strokes, low contrast, empty background
 ```
 
 ### Worked example — "Vicious Mockery", line-art variant
 
 ```text
-Black-and-white hand-drawn ink sketch on a plain white background, pure black ink lines with varying line weight,
-high contrast, detailed cross-hatching for depth, dense cross-hatching and stippling for shadows, subtle ink splatters.
-A narrow town alley: in the foreground, seen from behind, a human woman bard in richly decorated clothing plays a small
-ornate harp, elegant posture and slightly raised head, as she casts a spell — a wavy ray of runes and radiating strokes
-arcs from the harp toward the head of a gnomish robber. The robber stands backed against a stack of crates, cowering,
-one hand holding up a dagger, a scarf wrapped over his hair, face wide-eyed with fear, cross-hatching on the shaded side
-of his clothing. Wooden barrels and crates line the alley walls on either side, drawn as outlines with hatching under
-the rims. In the lower right corner, along the open gutter, a small rat scurries away with a scrap of bread in its mouth,
-head low, intent on its prize. Clean linework, hatching for depth, clear readable shapes. Ultra HD, 4K, clean uncluttered
-composition.
+Black-and-white hand-drawn ink sketch on a plain white background, bold pure black ink lines with strong varying line
+weight, thick confident contours for every figure and background object, high contrast, detailed cross-hatching and
+stippling for shadows. A narrow town alley between timber-framed houses with shuttered windows
+and hanging signs, barrels and crates stacked along both walls: in the foreground, seen from behind, a human woman bard
+in richly decorated clothing plays a small ornate harp, elegant posture and slightly raised head, as she casts a spell —
+a wavy ray of runes and radiating strokes arcs from the harp toward the head of a gnomish robber. The robber stands
+backed against a stack of crates, cowering, one hand holding up a dagger, a scarf wrapped over his hair, face wide-eyed
+with fear, cross-hatching on the shadowed side of his clothing and small filled black shadow under the crates. In the
+lower right corner, along the open gutter, a small rat scurries away with a scrap of bread in its mouth, head low,
+intent on its prize. Bold dark linework, cross-hatched shadows, detailed background, crisp high contrast.
+Ultra HD, 4K, detailed composition.
 ```
 
-Negative prompt: standard block + `solid black areas, heavy shading, dramatic lighting, gray wash, painterly texture`.
+Negative prompt: standard block + `solid black areas, heavy shading, dramatic lighting, gray wash, painterly texture, faint thin lines, pale washed-out strokes, low contrast, empty background`.
 
 ## Pre-submit checklist
 
@@ -257,4 +268,4 @@ Negative prompt: standard block + `solid black areas, heavy shading, dramatic li
 - [ ] Key light + magic light both named, with targets
 - [ ] Quality suffix appended
 - [ ] Aspect ratio chosen for the output format (3:4 for cards)
-- [ ] Line-art variant only: light hatching allowed for depth, no dramatic-lighting/heavy-shadow vocabulary, no large black areas
+- [ ] Line-art variant only: bold confident black lines, cross-hatched shadows, frame filled with background detail; no sparse/faint/delicate vocabulary, no dramatic-lighting/heavy-shadow vocabulary, no large solid black areas
